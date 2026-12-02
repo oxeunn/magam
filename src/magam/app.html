@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #fbf9f4; --paper-2: #f5f1e8; --card: #ffffff; --ink: #18150f; --muted: #5e5648; --faint: #8c8371; --rule: #cbc1aa;
+  --hot: #c92f16; --warm: #a86a12; --calm: #2f5d50; --blue: #245a8c; --grey: #6f685b;
+  --display: "Fraunces", "Noto Serif KR", Georgia, serif;
+  --body: "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; color: var(--ink); font: 400 15px/1.55 var(--body);
+  background: radial-gradient(circle at 1px 1px, rgba(24,21,15,.022) 1px, transparent 0) 0 0 / 6px 6px, linear-gradient(180deg, var(--paper), var(--paper-2));
+  display: flex; flex-direction: column; }
+a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); } a:hover { color: var(--hot); border-color: var(--hot); }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--ink); border-radius: 4px; padding: 8px 10px; min-width: 0; }
+input::placeholder { color: var(--faint); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+kbd { font: 500 11px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card); }
+
+.mast { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 12px 24px 10px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.mast h1 { margin: 0; font: italic 900 26px/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.dateline { font-size: 13px; color: var(--muted); text-align: right; white-space: nowrap; }
+.dateline b { color: var(--ink); font-weight: 600; }
+.upd { margin-right: auto; font-size: 13px; color: var(--faint); white-space: nowrap; }
+.upd button { border-bottom: 1px solid var(--rule); } .upd button:hover { color: var(--hot); border-color: var(--hot); }
+.upd .go { color: var(--hot); font-weight: 600; border-color: var(--hot); }
+.warn { margin: 10px 24px 0; padding: 9px 14px; border: 1px solid var(--hot); border-left-width: 5px; font-size: 14px; background: var(--card); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 440px; }
+.cal { display: flex; flex-direction: column; padding: 16px 20px 20px 24px; min-height: 0; }
+.calhead { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.calhead h2 { margin: 0 auto 0 0; font: 700 30px/1.1 var(--display); letter-spacing: -.02em; }
+.calhead h2 small { font: 400 20px var(--display); color: var(--muted); margin-right: .35em; }
+.nav { display: flex; gap: 6px; }
+.nav button { font-size: 14px; font-weight: 500; border: 1px solid var(--ink); padding: 5px 14px; border-radius: 99px; min-width: 38px; }
+.nav button:hover { background: var(--ink); color: var(--paper); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 12px; font-size: 13px; }
+.legend > span { color: var(--muted); margin-right: 2px; }
+.legend button { border: 1px solid var(--k); border-radius: 99px; padding: 3px 12px 3px 9px; display: flex; align-items: center; gap: 7px; background: color-mix(in srgb, var(--k) 14%, transparent); font-weight: 500; }
+.legend button::before { content: ""; width: 10px; height: 10px; background: var(--k); border-radius: 3px; }
+.legend button[aria-pressed="false"] { background: transparent; border-color: var(--rule); color: var(--faint); font-weight: 400; }
+.legend button[aria-pressed="false"]::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
+.legend button:hover { border-color: var(--ink); color: var(--ink); }
+.dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.dow div { font-size: 13px; font-weight: 500; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--ink); }
+.dow div:first-child { color: var(--hot); } .dow div:last-child { color: var(--blue); }
+.grid { flex: 1; min-height: 0; grid-auto-rows: minmax(0, 1fr); border-left: 1px solid var(--rule); }
+.cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 6px 6px 4px; text-align: left; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+.cell:hover { background: rgba(24,21,15,.05); }
+.cell .n { font: 500 14px/1.4 var(--mono); padding: 0 3px; align-self: flex-start; }
+.cell.sun .n { color: var(--hot); } .cell.sat .n { color: var(--blue); }
+.cell.out { background: rgba(24,21,15,.03); } .cell.out .n { color: var(--faint); }
+.cell.today { background: color-mix(in srgb, var(--hot) 7%, var(--card)); }
+.cell.today .n { background: var(--ink); color: var(--paper); border-radius: 99px; padding: 0 8px; }
+.cell.sel { box-shadow: inset 0 0 0 2px var(--ink); }
+.chip { font-size: 12.5px; line-height: 1.3; padding: 2px 6px; border-left: 3px solid var(--k); border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--k) 15%, var(--card)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip b { font-weight: 600; }
+.chip.mine { border-left-style: dashed; }
+.chip.gone { opacity: .6; }
+.more { font-size: 12px; color: var(--muted); padding-left: 6px; }
+.k-submission { --k: var(--hot); } .k-registration { --k: var(--blue); } .k-camera-ready { --k: var(--warm); } .k-review, .k-notification { --k: var(--grey); } .k-other { --k: var(--calm); } .k-track { --k: #1f7a7a; }
+.kind { font-size: 11.5px; font-weight: 500; color: var(--k); border: 1px solid var(--k); border-radius: 4px; padding: 0 6px; margin-right: 6px; white-space: nowrap; }
+
+aside { border-left: 1px solid var(--ink); display: flex; flex-direction: column; min-height: 0; background: rgba(255,255,255,.72); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--ink); }
+.tabs button { padding: 11px 0 10px; font-size: 14.5px; font-weight: 500; border-right: 1px solid var(--rule); color: var(--muted); }
+.tabs button:hover { color: var(--ink); background: rgba(24,21,15,.05); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.pane { flex: 1; overflow-y: auto; padding: 18px 20px 28px; scrollbar-gutter: stable; }
+.pane h3 { margin: 0 0 6px; font: 700 20px/1.25 var(--display); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pane h3 small { font: 400 13px var(--body); color: var(--muted); white-space: nowrap; }
+.pane h3:not(:first-child) { margin-top: 30px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.item b { font-weight: 600; } .item .sub { grid-column: 1; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.item .meta { grid-column: 1; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.item .side { grid-row: 1 / span 3; grid-column: 2; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.if { font: 600 22px/1 var(--display); white-space: nowrap; } .if small { font: 500 11px var(--body); color: var(--muted); margin-right: 5px; letter-spacing: .04em; }
+.q { font: 500 11px var(--mono); border: 1px solid var(--g, var(--rule)); padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+/* Grades are ordered, so one hue from dark to light: the darker the badge, the higher the grade. */
+.q.t1 { --g: #3d2a80; background: var(--g); color: #fff; }
+.q.t2 { --g: #7867c2; background: var(--g); color: #fff; }
+.q.t3 { --g: #b3a8e2; background: #e4dff6; color: #33276a; }
+.q.t4 { --g: #cfc8ee; background: #f4f2fb; color: #5a5187; }
+.q.t0 { border-style: dashed; color: var(--faint); }
+.item > div:first-child { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+.ext { font-size: 13px; color: var(--muted); border: 0; padding: 0 3px; flex: none; } .ext:hover { color: var(--hot); }
+.dd { font: 600 18px/1.1 var(--display); white-space: nowrap; } .dd.hot { color: var(--hot); } .dd.warm { color: var(--warm); } .dd.gone { font: 400 13px var(--body); color: var(--faint); }
+.btn { font-size: 12.5px; font-weight: 500; border: 1px solid var(--ink); border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
+.btn:hover { background: var(--ink); color: var(--paper); } .btn.on { background: var(--ink); color: var(--paper); } .btn.on:hover { background: var(--hot); border-color: var(--hot); }
+.btn.x { border-color: var(--rule); color: var(--muted); } .btn.x:hover { background: var(--hot); border-color: var(--hot); color: var(--paper); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+.seg button { padding: 8px 0; font-weight: 500; } .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px; }
+.chips button { font-size: 13px; border: 1px solid var(--rule); border-radius: 99px; padding: 3px 12px; } .chips button:hover { border-color: var(--ink); } .chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.form { display: grid; grid-template-columns: 1fr 110px; gap: 8px; margin: 10px 0 4px; padding: 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+.form .full { grid-column: 1 / -1; }
+.form button { grid-column: 1 / -1; padding: 9px; border: 1px solid var(--ink); border-radius: 4px; font-weight: 600; background: var(--ink); color: var(--paper); } .form button:hover { background: var(--hot); border-color: var(--hot); }
+.open { font-weight: 600; text-align: left; border-bottom: 1px solid var(--rule); line-height: 1.35; } .open:hover { color: var(--hot); border-color: var(--hot); }
+.back { margin-bottom: 16px; }
+.ed { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.ed h4 { margin: 0; font: 700 18px var(--display); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ed h4 .btn { font: 500 12.5px var(--body); }
+.drow .lb b { font-weight: 600; }
+.where { font-size: 13px; color: var(--muted); margin: 3px 0 8px; }
+.drow { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; text-align: left; padding: 9px 0 9px 10px; border-bottom: 1px solid var(--rule); border-left: 3px solid var(--k); align-items: baseline; }
+button.drow:hover { background: rgba(24,21,15,.05); }
+.drow .dt { font: 400 12.5px var(--mono); } .drow .dt em { display: block; font-style: normal; color: var(--faint); font-size: 11.5px; }
+.drow .lb { font-size: 14px; line-height: 1.4; } .drow .lb .sub { font-size: 12.5px; color: var(--muted); } .drow.gone { opacity: .6; }
+.empty { color: var(--muted); padding: 12px 0; font-size: 14px; }
+.note { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 26px; border-top: 3px double var(--ink); padding-top: 10px; }
+.keys { font-size: 12.5px; color: var(--muted); padding-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 6px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.show { opacity: 1; } #toast.bad { background: var(--hot); }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } aside { border-left: 0; border-top: 1px solid var(--ink); } body { height: auto; } .grid { grid-auto-rows: 104px; } .dateline, .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <h1>Magam</h1>
+  <div class="upd" id="upd"></div>
+  <div class="dateline" id="dateline"></div>
+</header>
+<div id="warn"></div>
+<main>
+  <section class="cal">
+    <div class="calhead">
+      <h2 id="month"></h2>
+      <div class="nav"><button id="prev" aria-label="이전 달" title="이전 달 (←)">‹</button><button id="today" title="오늘로 (T)">오늘</button><button id="nextm" aria-label="다음 달" title="다음 달 (→)">›</button></div>
+    </div>
+    <div class="legend" id="legend" aria-label="날짜 종류 필터"></div>
+    <div class="dow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+    <div class="grid" id="grid"></div>
+    <div class="keys"><span><kbd>←</kbd> <kbd>→</kbd> 달 이동</span><span><kbd>T</kbd> 오늘</span><span><kbd>/</kbd> 학회·저널 찾기</span><span><kbd>N</kbd> 선택한 날에 일정 추가</span><span><kbd>Esc</kbd> 뒤로</span></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button data-tab="day" aria-selected="true">일정</button><button data-tab="find">찾기</button><button data-tab="mine">내 목록</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</main>
+<div id="toast"></div>
+
+<script>
+const TOKEN = location.hash.slice(1), DAY = 864e5, KST = 9 * 36e5, WD = "일월화수목금토";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const dayNo = ms => Math.floor((ms + KST) / DAY);
+const ymd = no => { const d = new Date(no * DAY); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; };
+const nice = no => { const d = new Date(no * DAY); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${WD[d.getUTCDay()]})`; };
+const hm = ms => { const d = new Date(ms + KST); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
+const dLabel = n => n === 0 ? "D-DAY" : n > 0 ? `D-${n}` : `${-n}일 지남`;
+const tone = n => n < 0 ? "gone" : n <= 7 ? "hot" : n <= 30 ? "warm" : "";
+const linked = (t, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+const KINDS = { submission: "Paper submission", registration: "Registration", "camera-ready": "Camera-ready", review: "Rebuttal", notification: "Notification", track: "Other tracks", other: "Other" };
+const LEGEND = ["submission", "registration", "camera-ready", "review", "notification", "track"];
+const on = new Set(["submission"]);
+// Own events always show, and so do the main-track dates of editions marked submitted. The legend decides the rest.
+const shown = () => EVENTS.filter(e => e.index != null || (e.submitted && e.kind !== "track") || on.has(e.kind));
+const brief = t => t.length > 64 ? t.slice(0, 62) + "…" : t;
+const SHORT = { "Abstract deadline": "Abstract", "Paper deadline": "Paper", "Rebuttal deadline": "Rebuttal", "Decision notification": "Decision", "Camera-ready deadline": "Camera-ready", "Registration deadline": "Registration" };
+// "CVPR 2027" -> "CVPR '27": the chip is narrow, and the full name is in its tooltip.
+const shortVenue = v => v.replace(/ (?:19|20)(\d\d)$/, " '$1");
+const chipText = e => e.venue ? `<b>${esc(shortVenue(e.venue))}</b> ${esc(SHORT[e.label] || e.label)}` : `<b>${esc(e.label)}</b>`;
+const TIERS = { CCF: { A: 1, B: 2, C: 3 }, CORE: { "A*": 1, A: 2, B: 3, C: 4 }, JCR: { Q1: 1, Q2: 2, Q3: 3, Q4: 4 } };
+const GRADE_TIP = { CCF: "CCF 등급 (A > B > C)", CORE: "CORE 등급 (A* > A > B > C)", JCR: "JCR 분위 (Q1 이 상위 25%)" };
+const badge = (scheme, value) => `<span class="q t${TIERS[scheme][value] || 0}" title="${GRADE_TIP[scheme]}">${scheme === "JCR" ? "" : scheme + " "}${esc(TIERS[scheme][value] ? value : "–")}</span>`;
+const jif = j => `<span class="if" title="Journal Impact Factor"><small>JIF</small>${j.impact_factor == null ? "–" : j.impact_factor.toFixed(1)}</span>`;
+const title = e => e.venue ? `${e.venue} · ${e.label}` : e.label;
+
+let S = null, EVENTS = [], detail = null, adding = false, tab = "day", find = { kind: "conference", field: "", q: "", res: null };
+let today = dayNo(Date.now()), sel = today, view = (() => { const d = new Date(today * DAY); return { y: d.getUTCFullYear(), m: d.getUTCMonth() }; })();
+
+async function api(method, route, body) {
+  const url = method === "GET" && body ? `${route}?${new URLSearchParams(body)}` : route;
+  const res = await fetch(url, { method, headers: { "X-Token": TOKEN, "Content-Type": "application/json" }, body: method === "POST" ? JSON.stringify(body || {}) : undefined });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function toast(msg, bad) { const t = document.getElementById("toast"); t.textContent = msg; t.className = "show" + (bad ? " bad" : ""); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "", 2600); }
+async function change(route, body, msg) {
+  try { setState(await api("POST", route, body)); if (find.res) await runFind(); if (detail) await openDetail(detail.kind, detail.key); toast(msg); }
+  catch (err) { toast(err.message, true); }
+}
+function setState(s) { S = s; EVENTS = s.events.map(e => ({ ...e, ms: Date.parse(e.when) })).sort((a, b) => a.ms - b.ms); draw(); }
+
+function header() {
+  const d = new Date(today * DAY);
+  document.getElementById("dateline").innerHTML = `오늘 <b>${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${WD[d.getUTCDay()]}요일</b> · 모든 시각은 한국 시간`;
+  document.getElementById("warn").innerHTML = S.warnings.length ? `<div class="warn">${S.warnings.map(esc).join("<br>")}</div>` : "";
+}
+function calendar() {
+  document.getElementById("month").innerHTML = `<small>${view.y}년</small>${view.m + 1}월`;
+  const first = Math.floor(Date.UTC(view.y, view.m, 1) / DAY), start = first - new Date(first * DAY).getUTCDay();
+  const byDay = new Map(); shown().forEach(e => { const k = dayNo(e.ms); byDay.set(k, [...(byDay.get(k) || []), e]); });
+  const weeks = Math.ceil((first - start + new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate()) / 7);
+  let html = "";
+  for (let i = 0; i < weeks * 7; i++) {
+    const no = start + i, d = new Date(no * DAY), ev = byDay.get(no) || [];
+    const cls = ["cell", d.getUTCMonth() !== view.m && "out", no < today && "past", no === today && "today", no === sel && "sel", d.getUTCDay() === 0 && "sun", d.getUTCDay() === 6 && "sat"].filter(Boolean).join(" ");
+    html += `<button class="${cls}" data-no="${no}" aria-label="${nice(no)}, 일정 ${ev.length}건"><span class="n">${d.getUTCDate()}</span>` +
+      ev.slice(0, 3).map(e => `<span class="chip k-${e.kind} ${no < today ? "gone" : ""} ${e.index != null ? "mine" : ""}" title="${KINDS[e.kind]} · ${esc(title(e))}${e.note ? " · " + esc(e.note) : ""}">${chipText(e)}</span>`).join("") +
+      (ev.length > 3 ? `<span class="more">외 ${ev.length - 3}건</span>` : "") + `</button>`;
+  }
+  const grid = document.getElementById("grid"); grid.innerHTML = html;
+  grid.querySelectorAll(".cell").forEach(c => c.onclick = () => { sel = +c.dataset.no; tab = "day"; detail = null; adding = false; draw(); });
+}
+const submitBtn = (venue, on) => venue ? `<button class="btn ${on ? "on" : ""}" data-submit="${esc(venue)}" data-on="${!!on}" title="${esc(venue)}에 논문을 냈으면 누르세요. 리버탈, 결과 발표, camera-ready, 등록 일정이 함께 보입니다.">${on ? "✓" : "+"} ${esc(venue.split(" ").pop())} 제출함</button>` : "";
+const eventItem = e => { const n = dayNo(e.ms) - today; return `<div class="item"><div><b>${linked(e.venue || e.label, e.link)}</b></div>
+  <div class="sub"><span class="kind k-${e.kind}">${KINDS[e.kind]}</span><span title="${esc(e.note || "")}">${e.venue ? esc(e.label) : ""}${e.note ? ` · ${esc(brief(e.note))}` : ""}</span></div><div class="meta">${nice(dayNo(e.ms))} ${hm(e.ms)} · 원래 ${esc(e.original)}</div>
+  <div class="side"><span class="dd ${tone(n)}">${dLabel(n)}</span>${e.index != null ? `<button class="btn x" data-del="${e.index}">삭제</button>` : ""}${e.conference ? submitBtn(e.venue, e.submitted) : ""}</div></div>`; };
+function paneDay() {
+  const mine = shown().filter(e => dayNo(e.ms) === sel), up = shown().filter(e => e.ms >= Date.now()).slice(0, 15);
+  const hiddenHere = EVENTS.filter(e => dayNo(e.ms) === sel).length - mine.length;
+  const form = `<form class="form" id="add"><input class="full" name="name" placeholder="일정 이름 (예: 원고 1차 완성)" required>
+      <input name="venue" placeholder="대상 (선택, 예: T-RO 특집호)"><input name="time" type="time" title="시각 (선택). 비우면 그날 23:59" aria-label="시각 (선택)">
+      <select class="full" name="kind" aria-label="날짜 종류">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${k === "other" ? "selected" : ""}>종류: ${v}</option>`).join("")}</select>
+      <button>${nice(sel)}에 추가</button></form>`;
+  return `<h3>${nice(sel)}<small>${sel === today ? "오늘" : dLabel(sel - today)}</small></h3>
+    ${mine.map(eventItem).join("") || `<div class="empty">이 날 일정이 없습니다.</div>`}
+    ${hiddenHere > 0 ? `<div class="empty">범례에서 꺼둔 종류의 일정이 ${hiddenHere}건 더 있습니다.</div>` : ""}
+    ${adding ? form : `<button class="btn" id="addopen" title="단축키 N">+ 이 날에 일정 추가</button>`}
+    <h3>다가오는 일정<small>${up.length}건</small></h3>${up.map(eventItem).join("") || `<div class="empty">없습니다. 찾기 탭에서 학회를 추가하세요.</div>`}`;
+}
+const confItem = c => {
+  const now = Date.now(), dl = c.deadlines.map(d => ({ ...d, ms: Date.parse(d.when) })), next = dl.find(d => d.ms >= now), last = dl[dl.length - 1];
+    const closed = !next && last ? "남은 제출 마감 없음" : "다음 마감 미발표";
+  const when = next ? `${dLabel(dayNo(next.ms) - today)} · ${ymd(dayNo(next.ms))} <span title="${esc(next.note || "")}">${esc(next.label)}${next.note ? ` · ${esc(brief(next.note))}` : ""}</span>` : last ? `${closed} · 지난 마감 ${ymd(dayNo(last.ms))}` : "마감 기록 없음";
+  const on = c.watched ?? true;
+  return `<div class="item"><div><button class="open" data-open="conference" data-key="${esc(c.key)}" title="전체 일정 보기">${esc(c.title)}</button>${c.link ? `<a class="ext" href="${esc(c.link)}" target="_blank" rel="noopener" title="학회 사이트 열기">↗</a>` : ""}</div><div class="sub">${esc(c.description)}</div><div class="meta">${when}</div>
+    <div class="side">${badge("CCF", c.ccf)}${badge("CORE", c.core)}
+    <button class="btn ${on ? "on" : ""}" data-watch="conference" data-key="${esc(c.key)}" data-on="${on}">${on ? "✓ 추가됨" : "+ 캘린더에 추가"}</button>${on ? submitBtn(c.edition, c.submitted) : ""}</div></div>`;
+};
+const jourItem = j => { const on = j.watched ?? true; return `<div class="item"><div><button class="open" data-open="journal" data-key="${esc(j.issn)}" title="저널 정보 보기">${esc(j.name || j.note || j.issn)}</button><button class="ext" data-go="${esc(j.issn)}" title="저널 사이트 열기">↗</button></div><div class="sub">${esc(j.name ? (j.note || j.abbr) : "IF 데이터 없음")}</div><div class="meta">${esc(j.issn)}</div>
+  <div class="side">${jif(j)}${badge("JCR", j.quartile)}
+  <button class="btn ${on ? "on" : ""}" data-watch="journal" data-key="${esc(j.issn)}" data-on="${on}">${on ? "✓ 추가됨" : "+ 내 목록에 추가"}</button></div></div>`; };
+function paneFind() {
+  const fields = S.fields[find.kind], r = find.res;
+  return `<div class="seg"><button data-kind="conference" aria-pressed="${find.kind === "conference"}">학회</button><button data-kind="journal" aria-pressed="${find.kind === "journal"}">저널</button></div>
+    <input id="q" type="search" style="width:100%" placeholder="${find.kind === "conference" ? "학회 이름이나 주제 (예: robot, vision)" : "저널 이름, 주제, ISSN (예: robotics)"}" value="${esc(find.q)}">
+    <div class="chips"><button data-field="" aria-pressed="${!find.field}">전체</button>${Object.entries(fields).map(([id, name]) => `<button data-field="${esc(id)}" aria-pressed="${find.field === id}">${esc(name)}</button>`).join("")}</div>
+    <div id="results">${!r ? "" : r.results.length ? `<div class="empty">${r.total}건${r.total > r.results.length ? ` 중 ${r.results.length}건` : ""} · ${find.kind === "conference" ? "CCF 등급순" : "impact factor 높은 순"}</div>` + r.results.map(find.kind === "conference" ? confItem : jourItem).join("")
+      : `<div class="empty">결과가 없습니다.</div>`}</div>
+    <div class="note">학회는 ccf-deadlines 의 CS 학회와 직접 확인한 로보틱스·제어 학회 27개에서 찾습니다. 저널 분야는 제목 단어로 묶은 것이라 Nature 같은 종합지는 분야에 나오지 않습니다. 이름으로 검색하세요. 저널은 상시 접수라 마감일이 없습니다. 특집호 마감은 캘린더의 날짜를 눌러 직접 추가합니다.</div>`;
+}
+function paneMine() {
+  const custom = EVENTS.filter(e => e.index != null);
+  return `<h3>학회<small>${S.conferences.length}</small></h3>${S.conferences.map(confItem).join("") || `<div class="empty">찾기에서 학회를 추가하세요.</div>`}
+    <h3>저널<small>${S.journals.length}</small></h3>${[...S.journals].sort((a, b) => (b.impact_factor ?? -1) - (a.impact_factor ?? -1)).map(jourItem).join("") || `<div class="empty">찾기에서 저널을 추가하세요.</div>`}
+    <h3>직접 추가한 일정<small>${custom.length}</small></h3>${custom.map(eventItem).join("") || `<div class="empty">캘린더의 날짜를 눌러 추가하세요.</div>`}
+    <div class="note">IF · JCR 분위 — ${esc(S.if_source)}<br>학회 마감일 — <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccfddl/ccf-deadlines</a> (MIT)</div>`;
+}
+function detailConference(c) {
+  const now = Date.now(), list = c.editions.slice(0, 4);
+  return `<button class="btn back" data-back>‹ 목록으로</button>
+    <h3>${esc(c.title)}<small>${badge("CCF", c.ccf)} ${badge("CORE", c.core)}</small></h3>
+    <div class="item"><div class="sub">${esc(c.description)}</div><div class="side">
+      <button class="btn ${c.watched ? "on" : ""}" data-watch="conference" data-key="${esc(c.key)}" data-on="${c.watched}">${c.watched ? "✓ 추가됨" : "+ 캘린더에 추가"}</button></div></div>
+    ${list.map(ed => { const seen = new Set(); return `<div class="ed"><h4>${linked(ed.venue, ed.link)}${c.watched ? submitBtn(ed.venue, ed.submitted) : ""}</h4>
+      <div class="where">${esc([ed.held, ed.place].filter(Boolean).join(" · ") || "개최 정보 없음")}${ed.source ? ` · <a href="${esc(ed.source)}" target="_blank" rel="noopener">날짜 출처</a>` : ""}</div>
+      ${ed.dates.map(d => { const ms = d.when ? Date.parse(d.when) : null, n = ms == null ? null : dayNo(ms) - today;
+        const body = `<span class="dt">${ms == null ? "TBD" : `${ymd(dayNo(ms))} ${hm(ms)}`}<em>${esc(d.original)}</em></span>
+          <span class="lb"><b title="${KINDS[d.kind]}">${esc(d.label)}</b>${d.note && !seen.has(d.note) && seen.add(d.note) ? `<br><span class="sub">${esc(d.note)}</span>` : ""}</span><span class="dd ${n == null ? "" : tone(n)}">${n == null ? "" : dLabel(n)}</span>`;
+        return ms == null ? `<div class="drow k-${d.kind}">${body}</div>` : `<button class="drow k-${d.kind} ${ms < now ? "gone" : ""}" data-jump="${ms}" data-date-kind="${d.kind}" title="캘린더에서 이 날로 이동">${body}</button>`; }).join("")
+        || `<div class="empty">등록된 날짜가 없습니다.</div>`}</div>`; }).join("")}
+    ${c.editions.length > list.length ? `<div class="empty">이전 회차 ${c.editions.length - list.length}개는 생략했습니다.</div>` : ""}
+    <div class="note">날짜를 누르면 캘린더가 그 달로 이동합니다. 시각은 KST, 아래 작은 글씨는 원래 표기입니다.</div>`;
+}
+function detailJournal(j) {
+  const on = j.watched ?? S.journals.some(x => x.issn === j.issn);
+  const names = [j.name, j.abbr, j.note].filter(Boolean).map(t => t.toLowerCase());
+  const mine = EVENTS.filter(e => e.index != null && e.venue && names.some(t => t.includes(e.venue.toLowerCase()) || e.venue.toLowerCase().includes(t)));
+  return `<button class="btn back" data-back>‹ 목록으로</button>
+    <h3>${esc(j.name || j.issn)}</h3>
+    <div class="where"><a href="${esc(j.link)}" target="_blank" rel="noopener">${j.homepage ? "저널 사이트 열기 ↗" : "사이트 주소를 몰라 검색으로 열기 ↗"}</a></div>
+    <div class="item"><div class="sub">${esc(j.abbr || "")}</div><div class="meta">ISSN ${esc(j.issn)}</div>
+      <div class="side">${jif(j)}${badge("JCR", j.quartile)}
+      <button class="btn ${on ? "on" : ""}" data-watch="journal" data-key="${esc(j.issn)}" data-on="${on}">${on ? "✓ 추가됨" : "+ 내 목록에 추가"}</button></div></div>
+    <h3>이 저널에 연결한 내 일정<small>${mine.length}</small></h3>
+    ${mine.map(eventItem).join("") || `<div class="empty">없습니다.</div>`}
+    <div class="note">저널은 상시 접수라 정해진 마감일이 없습니다. 특집호 마감이나 리비전 기한은 캘린더의 날짜를 눌러 추가하고, 대상에 "${esc(j.abbr || j.name)}" 를 적으면 여기에 모입니다.</div>`;
+}
+async function openDetail(kind, key) {
+  try {
+    if (kind === "conference") detail = { kind, key, data: await api("GET", "/api/conference", { key }) };
+    else detail = { kind, key, data: await api("GET", "/api/journal", { issn: key }) };
+  } catch (err) { toast(err.message, true); }
+  pane();
+}
+async function runFind() {
+  try { find.res = await api("GET", "/api/search", { kind: find.kind, field: find.field, q: find.q }); } catch (err) { toast(err.message, true); }
+  if (tab === "find") { const keep = document.activeElement?.id === "q", pos = keep && document.activeElement.selectionStart; pane(); if (keep) { const q = document.getElementById("q"); q.focus(); q.setSelectionRange(pos, pos); } }
+}
+function pane() {
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  const el = document.getElementById("pane");
+  el.innerHTML = detail && detail.data ? (detail.kind === "conference" ? detailConference(detail.data) : detailJournal(detail.data))
+    : tab === "day" ? paneDay() : tab === "find" ? paneFind() : paneMine();
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = async () => {
+    try { const j = await api("GET", "/api/journal", { issn: b.dataset.go }); await api("POST", "/api/open", { url: j.link }); if (!j.homepage) toast("저널 사이트 주소를 몰라 검색 결과를 열었습니다"); }
+    catch (err) { toast(err.message, true); } });
+  el.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(b.dataset.open, b.dataset.key));
+  el.querySelectorAll("[data-back]").forEach(b => b.onclick = () => { detail = null; pane(); });
+  el.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => { const ms = +b.dataset.jump, d = new Date(ms + KST);
+    view = { y: d.getUTCFullYear(), m: d.getUTCMonth() }; sel = dayNo(ms); on.add(b.dataset.dateKind); legend(); calendar(); });
+  el.querySelectorAll("[data-watch]").forEach(b => b.onclick = () => { const on = b.dataset.on === "true";
+    change(on ? "/api/unwatch" : "/api/watch", { kind: b.dataset.watch, key: b.dataset.key }, on ? "목록에서 뺐습니다" : b.dataset.watch === "conference" ? "캘린더에 추가했습니다" : "내 목록에 추가했습니다"); });
+  el.querySelectorAll("[data-submit]").forEach(b => b.onclick = () => { const on = b.dataset.on === "true";
+    change("/api/submitted", { venue: b.dataset.submit, on: !on }, on ? `${b.dataset.submit} 제출 표시를 풀었습니다` : `${b.dataset.submit} 이후 일정을 캘린더에 표시합니다`); });
+  el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => change("/api/event/delete", { index: +b.dataset.del }, "일정을 지웠습니다"));
+  el.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { find = { kind: b.dataset.kind, field: "", q: "", res: null }; runFind(); });
+  el.querySelectorAll("[data-field]").forEach(b => b.onclick = () => { find.field = b.dataset.field; runFind(); });
+  const q = document.getElementById("q"); if (q) q.oninput = () => { find.q = q.value; clearTimeout(pane.t); pane.t = setTimeout(runFind, 180); };
+  const addOpen = document.getElementById("addopen"); if (addOpen) addOpen.onclick = openAdd;
+  const add = document.getElementById("add"); if (add) add.onsubmit = ev => { adding = false; ev.preventDefault(); const f = new FormData(add);
+    change("/api/event", { name: f.get("name"), venue: f.get("venue"), kind: f.get("kind"), date: ymd(sel) + (f.get("time") ? ` ${f.get("time")}:00` : "") }, `${nice(sel)}에 추가했습니다`); };
+}
+function legend() {
+  const el = document.getElementById("legend");
+  el.innerHTML = "<span>표시</span>" + LEGEND.map(k => `<button class="k-${k}" data-k="${k}" aria-pressed="${on.has(k)}" title="${on.has(k) ? "눌러서 숨기기" : "눌러서 보이기"}">${KINDS[k]}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { on.has(b.dataset.k) ? on.delete(b.dataset.k) : on.add(b.dataset.k); draw(); });
+}
+function openAdd() { tab = "day"; detail = null; adding = true; pane(); document.querySelector("#add [name=name]").focus(); }
+function draw() { header(); legend(); calendar(); pane(); }
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; detail = null; adding = false; if (tab === "find" && !find.res) runFind(); pane(); });
+const shift = n => { const d = new Date(Date.UTC(view.y, view.m + n, 1)); view = { y: d.getUTCFullYear(), m: d.getUTCMonth() }; calendar(); };
+document.getElementById("prev").onclick = () => shift(-1);
+document.getElementById("nextm").onclick = () => shift(1);
+const goToday = () => { const d = new Date(today * DAY); view = { y: d.getUTCFullYear(), m: d.getUTCMonth() }; sel = today; draw(); };
+document.getElementById("today").onclick = goToday;
+document.addEventListener("keydown", ev => {
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
+  if (ev.key === "Escape") { if (typing) document.activeElement.blur(); if (detail || adding) { detail = null; adding = false; pane(); } return; }
+  if (typing || ev.ctrlKey || ev.metaKey || ev.altKey || !S) return;
+  const act = { ArrowLeft: () => shift(-1), ArrowRight: () => shift(1), t: goToday, T: goToday, n: openAdd, N: openAdd,
+    "/": () => { tab = "find"; detail = null; adding = false; if (!find.res) runFind(); pane(); document.getElementById("q").focus(); } }[ev.key];
+  if (act) { ev.preventDefault(); act(); }
+});
+setInterval(() => { const t = dayNo(Date.now()); if (t !== today) { today = t; draw(); } }, 30000);
+// The app window has no tabs, so every outside link opens in the default browser.
+document.addEventListener("click", ev => {
+  const a = ev.target.closest('a[target="_blank"]');
+  if (a) { ev.preventDefault(); api("POST", "/api/open", { url: a.href }).catch(err => toast(err.message, true)); }
+  else if (ev.target.id === "upd-check") { askedAt = Date.now(); document.getElementById("upd").textContent = "확인 중…"; api("POST", "/api/update/check").catch(() => {}); }
+  else if (ev.target.id === "upd-restart") api("POST", "/api/update/restart").catch(err => toast(err.message, true));
+});
+// A newer release downloads in the background; the header offers the restart that installs it.
+let askedAt = 0;
+async function pollUpdate() {
+  let u; try { u = await api("GET", "/api/update"); } catch { return; }
+  const n = u.update, v = n && esc(n.version), get = n && `<a href="${esc(n.url)}" target="_blank" rel="noopener">받기 ↗</a>`;
+  document.getElementById("upd").innerHTML = !n
+    ? `v${esc(u.version)} · ${u.checking ? "확인 중…" : Date.now() - askedAt < 10000 ? "최신 버전입니다" : `<button id="upd-check">업데이트 확인</button>`}`
+    : n.status === "ready" ? `새 버전 ${v} <button class="go" id="upd-restart">재시작해서 업데이트</button>`
+    : n.status === "downloading" ? `새 버전 ${v} 받는 중…`
+    : n.status === "failed" ? `새 버전 ${v} 자동 설치 실패 · ${get}`
+    : `새 버전 ${v} · ${get}`;
+}
+pollUpdate(); setInterval(pollUpdate, 3000);
+api("GET", "/api/state").then(setState).catch(err => { document.getElementById("pane").innerHTML = `<div class="empty">앱 서버에 연결하지 못했습니다. Magam 을 닫고 다시 여세요.<br>${esc(err.message)}</div>`; });
+</script>
+</body>
+</html>

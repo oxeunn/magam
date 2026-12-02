@@ -1,0 +1,104 @@
+# Tests, then builds the installers on macOS and Windows. A tag like v1.2.0 also publishes
+# them as a GitHub Release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --group dev pytest -q
+
+  macos:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build Magam.app and Magam.dmg
+        run: packaging/macos/build_app.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/Magam.dmg
+            dist/Magam.dmg.sha256
+          if-no-files-found: error
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build the app folder
+        run: uv run --group build pyinstaller --noconfirm --clean --distpath dist --workpath build packaging/magam.spec
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\Magam\Magam.exe -ArgumentList "--check" -Wait -PassThru
+          Get-Content "$env:APPDATA\Magam\logs\magam.log" -Tail 5 -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "Magam --check failed with exit code $($p.ExitCode)" }
+      - name: Build Magam-Setup.exe
+        shell: pwsh
+        run: |
+          $version = (uv run --no-sync python -c "import sys; sys.path.insert(0, 'src'); from magam import __version__; print(__version__)").Trim()
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=$version" packaging\windows\magam.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+          $hash = (Get-FileHash dist\Magam-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Magam-Setup.exe" | Out-File -Encoding ascii dist\Magam-Setup.exe.sha256
+      - name: Install silently, as the in-app updater does, and run the installed copy
+        shell: pwsh
+        run: |
+          # Installing as the app quits (/RELAUNCH=0) must not start Magam.
+          Start-Process -FilePath dist\Magam-Setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/RELAUNCH=0" -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\Magam\Magam.exe"
+          if (-not (Test-Path $exe)) { throw "not installed at $exe" }
+          Start-Sleep -Seconds 5
+          if (Get-Process Magam -ErrorAction SilentlyContinue) { throw "/RELAUNCH=0 started Magam" }
+          # "Restart to update" (/RELAUNCH=1) must start it again after installing.
+          # Wait for the installer only: -Wait would also wait for the Magam it starts.
+          $setup = Start-Process -FilePath dist\Magam-Setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/RELAUNCH=1" -PassThru
+          $setup.WaitForExit()
+          $started = $false
+          foreach ($i in 1..20) { if (Get-Process Magam -ErrorAction SilentlyContinue) { $started = $true; break }; Start-Sleep -Seconds 1 }
+          if (-not $started) { throw "/RELAUNCH=1 did not start Magam" }
+          Stop-Process -Name Magam -Force
+          $p = Start-Process -FilePath $exe -ArgumentList "--check" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installed Magam --check failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/Magam-Setup.exe
+            dist/Magam-Setup.exe.sha256
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Magam ${GITHUB_REF_NAME#v}" --generate-notes

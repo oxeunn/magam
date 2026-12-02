@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magam"
+dynamic = ["version"]
+description = "Conference deadlines and journal impact factors on one calendar."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6",
+    "tzdata",
+    "pywebview>=5",
+    "certifi>=2024",
+    "impact-factor==1.1.4",  # only its data file is read; see [tool.uv] below
+]
+
+[project.scripts]
+magam = "magam.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6.10", "dmgbuild>=1.6; sys_platform == 'darwin'"]
+
+[tool.uv]
+# impact-factor's own code is never imported, so its heavy dependencies are left out. One,
+# sql_manager, imports numpy without declaring it.
+override-dependencies = [
+    "lxml; sys_platform == 'never'",
+    "click; sys_platform == 'never'",
+    "openpyxl; sys_platform == 'never'",
+    "webrequests; sys_platform == 'never'",
+    "sql-manager; sys_platform == 'never'",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "magam.__version__" }
+
+[tool.setuptools.package-data]
+magam = ["app.html", "extra_conferences.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

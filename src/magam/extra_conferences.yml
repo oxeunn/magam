@@ -1,0 +1,747 @@
+# Robotics and control conferences that ccf-deadlines lacks, plus ICRA and IROS
+# editions with registration and camera-ready dates. Same format as
+# ccf-deadlines, with two extra timeline keys: registration_deadline and
+# camera_ready_deadline. Every date was read from the official page in
+# `source` on the `checked` day. TBD means the page had no date yet. Dates go
+# stale: re-check `source` before relying on one.
+# A timeline step with a `track` key is not the main paper track (journal paper
+# transfer, late-breaking, proposals...). The app shows it as 'Other tracks'.
+# Robotics and control conference deadlines, ccf-deadlines schema plus source/checked keys.
+# Research snapshot 2026-11-26. Every date was read from the page in `source`.
+# timezone AoE with a comment 'no timezone stated' means the site gives none.
+- title: ICRA
+  description: IEEE International Conference on Robotics and Automation
+  sub: RO
+  rank: {ccf: B, core: A*, thcpl: A}
+  dblp: icra
+  confs:
+    - year: 2027
+      id: icra27
+      link: https://2027.ieee-icra.org/
+      source: https://2027.ieee-icra.org/?p=1964
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-09-16 23:59:00'
+          decision_deadline: '2027-01-31 23:59:59'
+          registration_deadline: '2027-03-05 23:59:59'
+          comment: 'Contributed papers; extended from Sep 15, 2026 (PST). Author registration Mar 5; early-bird registration Mar 31, 2027. PaperPlaza opens for final submission Feb 6, 2027 (no final deadline stated).'
+        - deadline: '2026-12-31 23:59:59'
+          track: 'Journal paper transfer'
+          comment: 'Transfer of journal papers to ICRA 2027 (all transfers). RA-L/T-RO/RA-M/T-RL transfer directly in PaperPlaza; no separate RA-L option deadline stated.'
+      timezone: UTC-8
+      date: May 24-28, 2027
+      place: Seoul, South Korea
+- title: IROS
+  description: IEEE/RSJ International Conference on Intelligent Robots and Systems
+  sub: RO
+  rank: {ccf: C, core: A, thcpl: B}
+  dblp: iros
+  confs:
+    - year: 2027
+      id: iros27
+      link: https://2027.ieee-iros.org/
+      source: https://www.ieee-ras.org/event/call-for-papers-paper-submission-deadline-iros-2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-27403-0/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-03-01 23:59:59'
+          decision_deadline: TBD
+          camera_ready_deadline: TBD
+          registration_deadline: TBD
+          comment: 'Paper deadline from the IEEE RAS events calendar; the IROS 2027 site has no dates yet. No timezone stated (AoE assumed).'
+      timezone: AoE
+      date: September 27 - October 1, 2027
+      place: Florence, Italy
+- title: Humanoids
+  description: IEEE-RAS International Conference on Humanoid Robots
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: humanoids
+  confs:
+    - year: 2027
+      id: humanoids27
+      link: https://www.ieee-ras.org/conferences-workshops/fully-sponsored/humanoids/
+      source: https://www.ieee-ras.org/conferences-workshops/fully-sponsored/humanoids/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: TBD
+          comment: 'No official Humanoids 2027 page found; link is the IEEE RAS series page.'
+      timezone: AoE
+      date: TBD
+      place: TBD
+    - year: 2026
+      id: humanoids26
+      link: https://2026.ieee-humanoids.org/
+      source: https://2026.ieee-humanoids.org/call-for-papers/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-07-27 23:59:00'
+          decision_deadline: '2026-10-06 23:59:59'
+          camera_ready_deadline: '2026-10-26 23:59:59'
+          registration_deadline: '2026-10-26 23:59:00'
+          comment: 'Author registration (23:59 EST per registration page). CFP also states Jul 24 AoE; key dates say Jul 27 PT. Standard registration Dec 4, 2026.'
+      timezone: PT
+      date: December 6-9, 2026
+      place: Santa Clara, CA, USA
+- title: CASE
+  description: IEEE International Conference on Automation Science and Engineering
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: case
+  confs:
+    - year: 2027
+      id: case27
+      link: https://2027.ieeecase.org/
+      source: https://2027.ieeecase.org/key-dates/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-03-01 23:59:59'
+          decision_deadline: '2027-05-15 23:59:59'
+          camera_ready_deadline: '2027-06-15 23:59:59'
+          registration_deadline: '2027-06-15 23:59:59'
+          comment: 'Regular and special session full papers; final paper and author registration Jun 15. No timezone stated (AoE assumed).'
+        - deadline: '2027-04-01 23:59:59'
+          track: 'Industry / work-in-progress paper'
+          comment: 'Industry and work-in-progress papers (Key Dates page; CFP page says Apr 30).'
+        - deadline: '2027-04-30 23:59:59'
+          track: 'Journal paper transfer'
+          comment: 'Journal presentation-only (T-ASE, T-FR, T-RL, T-RO, RA-L, RA-M, RA-P); transfer window opens Oct 1, 2026.'
+      timezone: AoE
+      date: August 23-27, 2027
+      place: Linz, Austria
+- title: RO-MAN
+  description: IEEE International Conference on Robot and Human Interactive Communication
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: roman
+  confs:
+    - year: 2027
+      id: roman27
+      link: https://ro-man2027.ca/
+      source: https://ro-man2027.ca/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-03-05 23:59:59'
+          decision_deadline: '2027-05-07 23:59:59'
+          camera_ready_deadline: TBD
+          registration_deadline: TBD
+          comment: 'Regular and special session papers; strict, will not be extended. Page gives month/day only (year = 2027 edition). No timezone stated (AoE assumed). Venue/dates also on IEEE RAS event page.'
+        - deadline: '2027-06-01 23:59:59'
+          track: 'Late-breaking report'
+          decision_deadline: '2027-06-20 23:59:59'
+          comment: 'Late-breaking reports'
+        - deadline: '2027-01-15 23:59:59'
+          track: 'Special session proposal'
+          decision_deadline: '2027-02-01 23:59:59'
+          comment: 'Special session proposals'
+      timezone: AoE
+      date: August 23-27, 2027
+      place: Waterloo, ON, Canada
+- title: AIM
+  description: IEEE/ASME International Conference on Advanced Intelligent Mechatronics
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: aim
+  confs:
+    - year: 2027
+      id: aim27
+      link: https://aim2027.com/
+      source: https://aim2027.com/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-01-26 23:59:59'
+          decision_deadline: '2027-04-23 23:59:59'
+          camera_ready_deadline: '2027-05-03 23:59:59'
+          registration_deadline: TBD
+          comment: 'Contributed and invited papers, TMECH presentation-only. CFP calls the dates tentative; IEEE RAS calendar lists Mar 2, 2027 instead. No timezone stated (AoE assumed).'
+        - deadline: '2026-12-23 23:59:59'
+          track: 'TMECH focused section'
+          decision_deadline: '2027-02-22 23:59:59'
+          camera_ready_deadline: '2027-05-03 23:59:59'
+          comment: 'TMECH/AIM focused section; revisions due Mar 20, final decision Apr 23, 2027.'
+        - deadline: '2027-05-09 23:59:59'
+          track: 'Late-breaking'
+          comment: 'Late-breaking submissions'
+      timezone: AoE
+      date: June 29 - July 2, 2027
+      place: Calgary, Canada
+- title: UR
+  description: International Conference on Ubiquitous Robots
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: ur
+  confs:
+    - year: 2027
+      id: ur27
+      link: https://2027.ubiquitousrobots.org/
+      source: https://2027.ubiquitousrobots.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: TBD
+          comment: 'UR 2027 site is a placeholder with no content yet.'
+      timezone: AoE
+      date: TBD
+      place: TBD
+    - year: 2026
+      id: ur26
+      link: https://2026.ubiquitousrobots.org/
+      source: https://2026.ubiquitousrobots.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-02-27 23:59:59'
+          camera_ready_deadline: '2026-05-18 23:59:59'
+          registration_deadline: '2026-05-29 23:59:59'
+          comment: 'Regular/WIP papers; extended from Feb 13. Final paper extended from Apr 24. Early-bird registration. Notification date struck through with no replacement. No timezone stated (AoE assumed).'
+        - deadline: '2026-05-08 23:59:59'
+          track: 'Late-breaking'
+          comment: 'Late-breaking results papers'
+      timezone: AoE
+      date: July 15-18, 2026
+      place: Ibaraki, Osaka, Japan
+
+- title: CDC
+  description: IEEE Conference on Decision and Control
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: cdc
+  confs:
+    - year: 2027
+      id: cdc27
+      link: https://cdc2027.ieeecss.org/
+      source: https://cdc2027.ieeecss.org/authors/call-for-papers
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-03-31 23:59:59'
+          decision_deadline: '2027-07-15 23:59:59'
+          registration_deadline: '2027-09-14 23:59:59'
+          comment: 'initial submissions (CDC only); registration = early registration deadline; no final-submission date or time zone stated'
+        - deadline: '2027-03-17 23:59:59'
+          track: 'L-CSS joint submission'
+          comment: 'L-CSS + CDC joint submission track'
+      timezone: AoE
+      date: December 14-17, 2027
+      place: Lisbon, Portugal
+
+- title: ACC
+  description: American Control Conference
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: acc
+  confs:
+    - year: 2027
+      id: acc27
+      link: https://acc2027.a2c2.org/
+      source: https://acc2027.a2c2.org/important-dates/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-10-02 23:59:59'
+          decision_deadline: '2027-01-22 23:59:59'
+          camera_ready_deadline: '2027-03-12 23:59:59'
+          comment: 'ACC manuscript firm deadline (original 2026-09-25); registration deadline not yet published; no time zone stated'
+        - deadline: '2026-09-11 23:59:59'
+          track: 'L-CSS joint submission'
+          comment: 'joint ACC + L-CSS track (author-information page says L-CSS for invited sessions 2026-09-23)'
+      timezone: AoE
+      date: July 7-9, 2027
+      place: Philadelphia, USA
+
+- title: ECC
+  description: European Control Conference
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: ecc
+  confs:
+    - year: 2027
+      id: ecc27
+      link: https://ecc27.euca-ecc.org/
+      source: https://ecc27.euca-ecc.org/call-for-papers/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-11-09 23:59:59'
+          decision_deadline: '2027-03-05 23:59:59'
+          camera_ready_deadline: '2027-04-05 23:59:59'
+          registration_deadline: '2027-04-05 23:59:59'
+          comment: 'extended final deadline (original 2026-10-31); author fee due by final upload per registration page (its early-bird date still reads 2025, stale); no time zone stated'
+      timezone: AoE
+      date: July 13-16, 2027
+      place: Brussels, Belgium
+
+- title: IFAC WC
+  description: IFAC World Congress (triennial)
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: ifacwc
+  confs:
+    - year: 2029
+      id: ifacwc29
+      link: https://conferences.ifac-control.org/wc2029/
+      source: https://conferences.ifac-control.org/wc2029/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: 'TBD'
+          comment: 'no deadlines published yet; only congress dates'
+      timezone: AoE
+      date: July 8-13, 2029
+      place: Amsterdam, Netherlands
+    - year: 2026
+      id: ifacwc26
+      link: https://www.ifac2026.org/
+      source: https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21648&hl=ENG
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2025-12-05 23:59:59'
+          decision_deadline: '2026-04-15 23:59:59'
+          camera_ready_deadline: '2026-05-19 23:59:59'
+          registration_deadline: '2026-05-19 23:59:59'
+          comment: 'regular/survey papers, new firm deadline (page also shows 2025-11-26, likely original); author registration required before final submission; early-bird 2026-05-31 23:59:59 KST; paper deadlines state no time zone'
+        - deadline: '2025-11-02 23:59:59'
+          track: 'Journal-option paper'
+          comment: 'regular papers with journal option (page also shows 2025-10-26, likely original)'
+        - deadline: '2026-02-28 23:59:59'
+          track: 'Late-breaking'
+          comment: 'late-breaking / discussion, dissemination and tutorial papers'
+      timezone: AoE
+      date: August 23-28, 2026
+      place: Busan, South Korea
+
+- title: L4DC
+  description: Learning for Dynamics and Control Conference
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: l4dc
+  confs:
+    - year: 2027
+      id: l4dc27
+      link: https://l4dc2027.control.ee.ethz.ch/
+      source: https://l4dc2027.control.ee.ethz.ch/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-11-13 23:59:59'
+          decision_deadline: '2027-01-25 23:59:59'
+          camera_ready_deadline: '2027-04-19 23:59:59'
+          comment: 'firm, not extended; registration deadline and time zone not stated'
+        - deadline: '2027-04-05 23:59:59'
+          track: 'Late-breaking'
+          comment: 'late-breaking results track'
+      timezone: AoE
+      date: June 16-18, 2027
+      place: Stockholm, Sweden
+
+- title: CCTA
+  description: IEEE Conference on Control Technology and Applications
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: ccta
+  confs:
+    - year: 2027
+      id: ccta27
+      link: https://ccta2027.ieeecss.org/
+      source: https://ccta2027.ieeecss.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-02-07 23:59:59'
+          decision_deadline: '2027-05-15 23:59:59'
+          camera_ready_deadline: '2027-06-23 23:59:59'
+          comment: 'full papers; registration deadline and time zone not stated'
+        - deadline: '2027-06-30 23:59:59'
+          track: 'Late-breaking'
+          comment: 'late-breaking track'
+      timezone: AoE
+      date: August 23-25, 2027
+      place: Hiroshima, Japan
+
+- title: ICCAS
+  description: International Conference on Control, Automation and Systems (ICROS)
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: iccas
+  confs:
+    - year: 2027
+      id: iccas27
+      link: https://2027.iccas.org/
+      source: http://2027.iccas.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-05-31 23:59:59'
+          decision_deadline: '2027-07-31 23:59:59'
+          camera_ready_deadline: '2027-08-31 23:59:59'
+          comment: 'dates from the poster on the coming-soon page; no time zone stated (ICCAS 2026 used Pacific Time); registration not yet published'
+        - deadline: '2027-05-01 23:59:59'
+          track: 'Organized session proposal'
+          comment: 'organized session proposals'
+      timezone: AoE
+      date: November 2-5, 2027
+      place: Jeju, South Korea
+
+- title: ICROS
+  description: ICROS Annual Conference (제어·로봇·시스템학회 학술대회)
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: icros
+  confs:
+    - year: 2027
+      id: icros27
+      link: https://www.icros.org/
+      source: https://www.icros.org/main/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: 'TBD'
+          comment: 'no 2027 notice yet; 2027.icros.org returns 403'
+      timezone: UTC+9   # domestic Korean conference; the site states no timezone, KST assumed
+      date: TBD
+      place: TBD
+    - year: 2026
+      id: icros26
+      link: http://2026.icros.org/
+      source: http://2026.icros.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-05-10 23:59:59'
+          registration_deadline: '2026-05-29 23:59:59'
+          comment: 'extended (original 2026-04-26); registration = pre-registration deadline; no time zone stated'
+        - deadline: '2026-04-26 23:59:59'
+          track: 'Journal joint submission'
+          comment: 'simultaneous ICROS journal submission track, not extended'
+      timezone: UTC+9   # domestic Korean conference; the site states no timezone, KST assumed
+      date: July 1-4, 2026
+      place: Daegu, South Korea
+
+- title: HRI
+  description: ACM/IEEE International Conference on Human-Robot Interaction
+  sub: RO
+  rank: {ccf: N, core: A, thcpl: N}
+  dblp: hri
+  confs:
+    - year: 2027
+      id: hri27
+      link: https://humanrobotinteraction.org/2027/
+      source: https://humanrobotinteraction.org/2027/
+      checked: '2026-11-26'
+      timeline:
+        - abstract_deadline: '2026-09-11 23:59:59'
+          deadline: '2026-09-18 23:59:59'
+          decision_deadline: '2026-11-30 23:59:59'
+          camera_ready_deadline: '2026-12-18 23:59:59'
+          comment: 'full papers (camera-ready from /2027/full-papers/); registration page is password-protected, no registration deadline published'
+        - deadline: '2026-10-01 23:59:59'
+          track: 'Short contribution'
+          decision_deadline: '2026-12-02 23:59:59'
+          comment: 'short contributions track'
+        - deadline: '2026-10-01 23:59:59'
+          track: 'alt.HRI'
+          decision_deadline: '2026-12-02 23:59:59'
+          comment: 'alt.HRI track'
+        - deadline: '2026-11-20 23:59:59'
+          track: 'Video / demo'
+          decision_deadline: '2026-12-18 23:59:59'
+          comment: 'videos and demos track'
+        - deadline: '2026-12-08 23:59:59'
+          track: 'Late-breaking report'
+          decision_deadline: '2027-01-13 23:59:59'
+          camera_ready_deadline: '2027-01-25 23:59:59'
+          comment: 'late-breaking reports (LBR) track, dates from /2027/late-breaking-reports/'
+      timezone: AoE
+      date: March 8-12, 2027
+      place: Santa Clara, CA, USA
+
+- title: ICORR
+  description: IEEE-RAS/EMBS International Conference on Rehabilitation Robotics (part of RehabWeek)
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: icorr
+  confs:
+    - year: 2027
+      id: icorr27
+      link: https://rehabweek.org/
+      source: https://rehabweek.org/preview-abstract-paper-submission/icorr
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-11-24 23:59:59'
+          decision_deadline: '2027-01-20 23:59:59'
+          camera_ready_deadline: '2027-02-09 23:59:59'
+          registration_deadline: '2027-02-22 23:59:59'
+          comment: 'full paper deadline is an extension (rehabweek.org banner, PaperPlaza); original date not stated on official pages; author registration = presenting authors must pay full fee by Feb 22 (rehabweek.org/abstract-paper-submission); early-bird Apr 4, 2027 (ICORR page) vs Apr 5, 2027 (key-dates page); no timezone stated'
+      timezone: AoE
+      date: May 31 - June 4, 2027
+      place: Lausanne, Switzerland
+
+- title: BioRob
+  description: IEEE RAS/EMBS International Conference on Biomedical Robotics and Biomechatronics
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: biorob
+  confs:
+    - year: 2026
+      id: biorob26
+      link: https://2026.ieeebiorob.org/
+      source: https://2026.ieeebiorob.org/call-for-papers
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-01-17 23:59:59'
+          decision_deadline: '2026-04-15 23:59:59'
+          camera_ready_deadline: '2026-05-30 23:59:59'
+          registration_deadline: '2026-07-10 23:59:59'
+          comment: 'regular papers; registration = early-bird (2026.ieeebiorob.org/registration, no author-specific deadline); IEEE-RAS event page lists Jan 5, 2026 instead (conflict, official CFP used)'
+        - deadline: '2026-02-25 23:59:59'
+          track: 'Resubmission of declined RAS papers'
+          comment: 'revised papers previously declined at other IEEE RAS conferences'
+        - deadline: '2026-04-30 23:59:59'
+          track: 'Journal paper transfer'
+          comment: 'deadline for RA-L acceptance to present at BioRob 2026'
+        - deadline: '2026-05-05 23:59:59'
+          track: 'Late-breaking'
+          comment: 'late-breaking abstracts (extended from Apr 30, 2026)'
+      timezone: PT
+      date: August 1-4, 2026
+      place: Edmonton, Canada
+    - year: 2028
+      id: biorob28
+      link: https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/biorob
+      source: https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/biorob
+      checked: '2026-11-26'
+      timeline:
+        - deadline: 'TBD'
+          comment: 'biennial; no 2028 edition announced on the IEEE-RAS BioRob page (year inferred from biennial pattern)'
+      timezone: AoE
+      date: TBD
+      place: TBD
+
+- title: ISER
+  description: International Symposium on Experimental Robotics
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: iser
+  confs:
+    - year: 2025
+      id: iser25
+      link: https://iser2025.org/
+      source: https://iser2025.org/call-for-papers/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2025-03-15 23:59:59'
+          camera_ready_deadline: '2025-06-10 23:59:59'
+          registration_deadline: '2025-06-05 23:59:59'
+          comment: 'extended abstract submission (optional video by Mar 22, 2025); final full paper Jun 10 (PST) and early registration Jun 5 from iser2025.org home page; no notification date published; no timezone stated for abstract'
+      timezone: AoE
+      date: July 6-10, 2025
+      place: Santa Fe, NM, USA
+    - year: 2027
+      id: iser27
+      link: https://iser2025.org/
+      source: https://iser2025.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: 'TBD'
+          comment: 'biennial; no ISER 2027 announcement found (year inferred from biennial pattern)'
+      timezone: AoE
+      date: TBD
+      place: TBD
+
+- title: ISRR
+  description: International Symposium of Robotics Research
+  sub: RO
+  rank: {ccf: N, core: C, thcpl: N}
+  dblp: isrr
+  confs:
+    - year: 2026
+      id: isrr26
+      link: https://isrr2026.su.domains/
+      source: https://isrr2026.su.domains/call-for-papers/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-05-31 23:59:59'
+          decision_deadline: '2026-08-01 23:59:59'
+          camera_ready_deadline: '2026-09-15 23:59:59'
+          registration_deadline: '2026-09-15 23:59:59'
+          comment: 'paper deadline extended from May 15 and decision moved from Jul 15 (struck through on page); camera-ready = revised submission; registration = early-bird, stated GMT+8 (isrr2026.su.domains/registration); no timezone stated for paper dates'
+      timezone: AoE
+      date: November 16-20, 2026
+      place: Malacca, Malaysia
+    - year: 2028
+      id: isrr28
+      link: https://isrr2026.su.domains/
+      source: https://isrr2026.su.domains/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: 'TBD'
+          comment: 'no ISRR 2028 announcement found (year inferred from biennial pattern)'
+      timezone: AoE
+      date: TBD
+      place: TBD
+
+- title: WAFR
+  description: World Symposium (formerly Workshop) on the Algorithmic Foundations of Robotics
+  sub: RO
+  rank: {ccf: N, core: C, thcpl: N}
+  dblp: wafr
+  confs:
+    - year: 2026
+      id: wafr26
+      link: http://algorithmic-robotics.org/
+      source: http://algorithmic-robotics.org/info
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-02-01 23:59:59'
+          decision_deadline: '2026-04-01 23:59:59'
+          camera_ready_deadline: '2026-08-17 23:59:59'
+          comment: 'extended from Jan 15, 2026 (notification from Mar 15); updated paper due May 15, 2026; camera-ready after the symposium; no registration dates published'
+      timezone: AoE
+      date: June 15-17, 2026
+      place: Oulu, Finland
+    - year: 2028
+      id: wafr28
+      link: http://algorithmic-robotics.org/
+      source: http://algorithmic-robotics.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: 'TBD'
+          comment: 'no WAFR 2028 announcement found (year inferred from biennial pattern)'
+      timezone: AoE
+      date: TBD
+      place: TBD
+
+- title: RoboSoft
+  description: IEEE International Conference on Soft Robotics
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: robosoft
+  confs:
+    - year: 2027
+      id: robosoft27
+      link: https://robosoft27.com/
+      source: https://robosoft27.com/call-for-papers/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-10-31 23:59:59'
+          decision_deadline: '2027-01-30 23:59:59'
+          comment: 'contributed papers, extended from Oct 15 (11:59 PM PT); notification from robosoft27.com home page; registration not yet open, no deadline published'
+        - deadline: '2026-12-31 23:59:59'
+          track: 'Journal paper transfer'
+          comment: 'journal transfer window closes (RA-L, RAM, T-RO, T-RL, T-MRB, T-MECH)'
+        - deadline: '2027-01-31 23:59:59'
+          track: 'Journal paper transfer (T-SRO)'
+          comment: 'T-SRO transfer window (Jan 1 - Jan 31, 2027)'
+        - deadline: '2027-02-15 23:59:59'
+          track: 'Extended abstract'
+          comment: 'extended abstracts, not in proceedings (extended from Jan 15)'
+      timezone: PT
+      date: April 5-9, 2027
+      place: Brisbane, Australia
+
+- title: SII
+  description: IEEE/SICE International Symposium on System Integration
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: sii
+  confs:
+    - year: 2027
+      id: sii27
+      link: https://sii2027.sice-si.org/
+      source: https://sii2027.sice-si.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-09-10 23:59:59'
+          decision_deadline: '2026-10-30 23:59:59'
+          registration_deadline: '2026-12-19 23:59:59'
+          comment: 'Regular/Special Session papers; extended from Aug 28 (orig. Aug 7), no further extension. registration_deadline is the early-bird end per https://sii2027.sice-si.org/registration/ (regular rate also listed as starting Dec 19). Author registration is due by the final-manuscript deadline, announced only to accepted authors. Site states no timezone.'
+        - deadline: '2026-11-05 23:59:59'
+          track: 'Late-breaking'
+          decision_deadline: '2026-11-10 23:59:59'
+          comment: 'Late Breaking Results (not in IEEE Xplore); extended from Nov 1'
+      timezone: AoE
+      date: January 11-14, 2027
+      place: Kobe, Japan
+
+- title: ICAR
+  description: IEEE International Conference on Advanced Robotics
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: icar
+  confs:
+    - year: 2027
+      id: icar27
+      link: https://2027.ieee-icar.org/
+      source: https://www.ieee-ras.org/event/2027-ieee-23rd-international-conference-on-advanced-robotics-icar-73471/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-03-21 23:59:59'
+          decision_deadline: TBD
+          registration_deadline: TBD
+          comment: 'Paper deadline from the IEEE RAS official event listing; the conference site is still a placeholder template with no dates. Biennial (23rd edition). No timezone stated.'
+      timezone: AoE
+      date: July 12-16, 2027
+      place: Zagreb, Croatia
+
+- title: ICUAS
+  description: International Conference on Unmanned Aircraft Systems
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: icuas
+  confs:
+    - year: 2027
+      id: icuas27
+      link: https://uasconferences.com/2027_icuas/
+      source: https://uasconferences.com/2027_icuas/call-for-papers/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2027-02-05 23:59:59'
+          decision_deadline: '2027-04-23 23:59:59'
+          camera_ready_deadline: '2027-04-30 23:59:59'
+          registration_deadline: '2027-04-30 23:59:59'
+          comment: 'Full/invited papers and invited session proposals share this deadline. Camera-ready upload and early registration window is Apr 23-30; no separate author-registration deadline stated (registration page: early until Apr 30, late May 1-Jun 17). No timezone stated.'
+      timezone: AoE
+      date: June 14-17, 2027
+      place: Fortaleza, Brazil
+
+- title: KRoC
+  description: Korea Robotics Society Annual Conference (한국로봇종합학술대회)
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: kroc
+  confs:
+    - year: 2027
+      id: kroc27
+      link: https://kros.org/
+      source: https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20260604&CpPage=339
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-11-26 23:59:59'
+          decision_deadline: '2026-12-30 23:59:59'
+          registration_deadline: '2027-01-20 23:59:59'
+          comment: 'General/undergraduate papers (논문 접수 마감). Notification = 논문 선정 공지. At least one author must pre-register and pay in the Jan 7-20, 2027 pre-registration window or the paper is withdrawn. Site states no timezone; a Korean domestic system most likely closes in KST (UTC+9).'
+        - deadline: '2026-09-10 23:59:00'
+          track: 'Journal joint submission'
+          comment: 'Journal of Korea Robotics Society simultaneous-submission track (RA-L-style option), 23:59, no extension'
+      timezone: UTC+9   # domestic Korean conference; the site states no timezone, KST assumed
+      date: February 15-17, 2027
+      place: Sono Belle Vivaldi Park, Gangwon, South Korea
+
+- title: ROBIO
+  description: IEEE International Conference on Robotics and Biomimetics
+  sub: RO
+  rank: {ccf: N, core: N, thcpl: N}
+  dblp: robio
+  confs:
+    - year: 2027
+      id: robio27
+      link: https://www.ieee-robio.org/
+      source: https://www.robio2026.org/
+      checked: '2026-11-26'
+      timeline:
+        - deadline: TBD
+          comment: 'No ROBIO 2027 page or dates found as of 2026-11-26'
+      timezone: AoE
+      date: TBD
+      place: TBD
+    - year: 2026
+      id: robio26
+      link: https://www.robio2026.org/
+      source: https://www.robio2026.org/paper-submission.html
+      checked: '2026-11-26'
+      timeline:
+        - deadline: '2026-08-15 23:59:59'
+          decision_deadline: '2026-10-15 23:59:59'
+          camera_ready_deadline: '2026-10-31 23:59:59'
+          comment: 'Extended from Aug 1. No registration deadline published on the site. No timezone stated.'
+      timezone: AoE
+      date: December 16-20, 2026
+      place: Tengchong, China
