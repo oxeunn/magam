@@ -6,10 +6,12 @@ writes change `watchlist.yaml` and return the new calendar state.
 
 from __future__ import annotations
 
+import json
+import os
 import threading
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from magam import conferences, homepage, impact, watchlist
@@ -18,6 +20,7 @@ from magam.impact import JournalMetric
 from magam.model import Event, Kind
 
 SEARCH_LIMIT = 200
+WIDGET_PAST_DAYS = 45  # the calendar widget also shows this month's dates that have passed
 
 
 class BadRequest(ValueError):
@@ -32,6 +35,7 @@ class App:
     startup_warnings: tuple[str, ...] = ()
     clock: Callable[[], datetime] = lambda: datetime.now(UTC)
     find_homepage: Callable[[str], str] = lambda issn: ""
+    widget_path: Path | None = None  # where the macOS widget reads the deadlines from
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def handle(self, method: str, route: str, params: dict) -> dict:
@@ -169,7 +173,27 @@ class App:
             watchlist.write_raw(self.watchlist_path, edit(watchlist.read_raw(self.watchlist_path)))
         except watchlist.WatchlistError as exc:
             raise BadRequest(str(exc)) from exc
-        return self.state()
+        state = self.state()
+        self.write_widget(state)
+        return state
+
+    def write_widget(self, state: dict | None = None) -> None:
+        """Write the dates the calendar shows by default for the macOS widget: submission
+        deadlines, every date of an edition marked submitted, and the operator's own events.
+        Replaced in one step, so the widget never reads half a file."""
+        if self.widget_path is None:
+            return
+        state = state or self.state()
+        since = _iso(self.clock() - timedelta(days=WIDGET_PAST_DAYS))
+        deadlines = [
+            {k: e[k] for k in ("when", "venue", "label", "kind")}
+            for e in sorted(state["events"], key=lambda e: e["when"])
+            if e["when"] >= since and (e["kind"] == Kind.SUBMISSION.value or e.get("submitted") or e["index"] is not None)
+        ]
+        tmp = self.widget_path.with_name(self.widget_path.name + ".tmp")
+        tmp.write_text(json.dumps({"generated": state["generated"], "deadlines": deadlines}, ensure_ascii=False),
+                       encoding="utf-8")
+        os.replace(tmp, self.widget_path)
 
     def _by_issn(self) -> dict[str, JournalMetric]:
         return {code.upper(): j for j in self.journals for code in (j.issn, j.eissn) if code}

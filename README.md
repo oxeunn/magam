@@ -82,6 +82,17 @@ Apple silicon Mac(M1 이후), macOS 11 이상에서 동작합니다.
 저널은 상시 접수라 마감일이 없습니다. 특집호 마감은 날짜 칸을 눌러 내 일정으로 추가합니다.
 
 
+### macOS 위젯
+
+바탕화면을 오른쪽 클릭 → **위젯 편집…** → `Magam` 으로 검색합니다. 두 가지가 있습니다.
+
+| 위젯 | 크기 | 보여 주는 것 |
+| --- | --- | --- |
+| 다가오는 마감 | 소, 중, 대 | 다음 마감과 D-day |
+| 마감 캘린더 | 중, 대 | 이번 달 달력에 마감 표시. 중간 크기는 달력 옆에 다음 마감 3개 |
+
+앱 캘린더가 처음 열었을 때 보여 주는 날짜(제출 마감, 제출함으로 표시한 회차의 일정, 내 일정)를 그대로 보여 줍니다. 앱을 열 때와 목록을 바꿀 때마다 새로 받고, D-day 와 달은 앱을 열지 않아도 자정마다 넘어갑니다. macOS 14 이상에서 동작합니다.
+
 ## 데이터
 
 관심 목록과 내 일정은 `watchlist.yaml` 한 파일에 저장됩니다. 앱을 지우거나 업데이트해도 남습니다.
@@ -111,7 +122,8 @@ Apple silicon Mac(M1 이후), macOS 11 이상에서 동작합니다.
 uv run magam                # 앱 창으로 실행
 uv run magam --no-window    # 창 없이 주소만 출력, 브라우저로 엽니다
 uv run --group dev pytest
-packaging/macos/build_app.sh   # dist/Magam.app, dist/Magam.dmg
+packaging/macos/build_app.sh   # dist/Magam.app, dist/Magam.dmg (Xcode 필요)
+packaging/macos/widget/render.sh OUT   # 위젯을 실제 widget.json 으로 그려 OUT 에 PNG 로 저장
 ```
 
 `MAGAM_HOME` 을 주면 그 폴더를 데이터 폴더로 씁니다. 앱 서버는 `127.0.0.1` 에만 열리고, 모든 API 호출에 실행할 때마다 새로 만드는 토큰이 필요합니다. 브라우저에 열린 다른 페이지가 관심 목록을 읽거나 바꿀 수 없습니다.

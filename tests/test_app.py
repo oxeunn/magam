@@ -383,3 +383,19 @@ def test_first_run_without_internet_opens_with_the_hand_checked_conferences(tmp_
     assert "학회 데이터를 받지 못했습니다" in built.startup_warnings[0]
     assert {"icra", "iros", "humanoids"} <= {c.key for c in built.catalog}
     assert built.handle("GET", "/api/state", {})["warnings"] == list(built.startup_warnings)
+
+
+def test_widget_gets_the_dates_the_calendar_shows_by_default(app, tmp_path):
+    app.widget_path = tmp_path / "widget.json"
+    app.clock = lambda: datetime(2098, 11, 1, tzinfo=UTC)
+    app.handle("POST", "/api/watch", {"kind": "conference", "key": "cvpr"})
+    app.handle("POST", "/api/event", {"name": "SI on grasping", "date": "2098-12-20", "venue": "T-RO", "kind": "other"})
+    widget = json.loads(app.widget_path.read_text(encoding="utf-8"))
+    assert [(d["venue"], d["label"], d["kind"]) for d in widget["deadlines"]] == [
+        ("CVPR 2099", "Abstract deadline", "submission"),
+        ("CVPR 2099", "Paper deadline", "submission"),
+        ("T-RO", "SI on grasping", "other"),
+    ]
+    app.handle("POST", "/api/unwatch", {"kind": "conference", "key": "cvpr"})
+    widget = json.loads(app.widget_path.read_text(encoding="utf-8"))
+    assert [d["label"] for d in widget["deadlines"]] == ["SI on grasping"], "the widget follows every change"
