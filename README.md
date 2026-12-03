@@ -5,13 +5,13 @@
 <h1 align="center">Magam</h1>
 
 <p align="center">
-  <b>관심 학회의 마감일과 내 일정을 한 달 캘린더로 보고, 분야별로 학회와 저널을 찾아 추가하는 앱입니다.</b><br>
-  저널은 impact factor 와 JCR 분위를 함께 보여줍니다. macOS 와 Windows 에서 씁니다.
+  <b>Every conference deadline you care about, and your own, on one month calendar.</b><br>
+  Find conferences and journals by field, with CCF and CORE ranks, impact factors, and JCR quartiles. A desktop app for macOS and Windows.
 </p>
 
 <p align="center">
-  <a href="https://github.com/oxeunn/magam/releases/latest/download/Magam.dmg"><img alt="macOS 용 내려받기" src="https://img.shields.io/badge/Download-macOS-2EA44F?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <a href="https://github.com/oxeunn/magam/releases/latest/download/Magam-Setup.exe"><img alt="Windows 용 내려받기" src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white"></a>
+  <a href="https://github.com/oxeunn/magam/releases/latest/download/Magam.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS-2EA44F?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/oxeunn/magam/releases/latest/download/Magam-Setup.exe"><img alt="Download for Windows" src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -20,112 +20,195 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
-*마감*(Magam)은 deadline 이라는 뜻입니다.
+<p align="center">
+  <img src="docs/screenshot.png" alt="Magam showing December with an RSS paper deadline, a T-RO special issue, and the user's own events, next to a list of upcoming deadlines with D-day counts">
+</p>
 
-## 설치
+*Magam* (마감) is Korean for "deadline". It is for the moment you plan the next submission: which deadlines are coming, how many days are left, and which venue is worth aiming for.
 
-[최신 릴리스](https://github.com/oxeunn/magam/releases/latest)에서 받습니다. 필요한 것이 앱에 모두 들어 있어 따로 설치할 것이 없습니다.
+The interface is in Korean, and every time is shown in Korea Standard Time (KST), converted from the AoE or local time the conference publishes.
+
+## Features
+
+- **One calendar for every deadline.** Add the conferences you follow, and their abstract and paper deadlines land on a month calendar, color-coded by kind, with a D-day count for each.
+- **Your own dates, too.** Add a special-issue deadline, a draft due to your advisor, or an early-registration date to any day.
+- **Follows a paper after you submit.** Mark an edition as submitted, and its rebuttal, notification, camera-ready, and registration dates appear. Paper deadlines you can no longer meet drop off.
+- **Find venues by field.** Browse about 410 conferences by field, with CCF and CORE ranks, and about 22,000 journals with their impact factor and JCR quartile. Search by name or ISSN.
+- **Every date of an edition, with its source.** Click a conference to see each edition's dates (TBD when unannounced), its location, and where the dates came from.
+- **Desktop widgets (macOS).** A list of the next deadlines with D-days, and a month calendar. They turn over at midnight on their own, without the app open.
+- **Updates itself.** When a newer release is out, Magam downloads it in the background, checks it against the release's checksum, and offers to restart. If you keep working, it installs when you quit.
+
+<p align="center">
+  <img src="docs/widget-calendar.png" alt="The month calendar widget: December with a colored dot under each deadline, and the next three deadlines beside it" width="364">
+  &nbsp;
+  <img src="docs/widget-list.png" alt="The deadline list widget: RSS 2027 in 2 days, a draft in 7, a T-RO special issue in 12" width="170">
+</p>
+
+## Install
+
+Download from the [latest release](https://github.com/oxeunn/magam/releases/latest). The app carries everything it needs, so there is nothing else to install.
 
 ### macOS
 
-1. `Magam.dmg` 를 열고 **Magam** 을 **응용 프로그램** 폴더로 끌어 놓습니다.
-2. 처음 열 때 개발자를 확인할 수 없다는 창이 뜨면 **시스템 설정 → 개인정보 보호 및 보안** 맨 아래의 **그래도 열기** 를 누릅니다. Apple 공증을 받지 않은 앱이라 한 번 묻습니다.
+1. Open `Magam.dmg` and drag **Magam** into **Applications**.
+2. The first time you open it, macOS may say it cannot verify the developer. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. Magam is signed ad hoc but not notarized by Apple, so macOS asks once.
 
-Apple silicon Mac(M1 이후), macOS 11 이상에서 동작합니다.
+Requires an Apple silicon Mac (M1 or later) running macOS 11 or later. The widgets need macOS 14 or later.
 
 ### Windows
 
-1. `Magam-Setup.exe` 를 실행합니다. 관리자 권한 없이 내 계정에만 설치되고 시작 메뉴에 **Magam** 이 생깁니다.
-2. SmartScreen 이 PC 를 보호했다고 하면 **추가 정보 → 실행** 을 누릅니다. 코드 서명이 없는 설치 파일이라 한 번 경고합니다.
+1. Run `Magam-Setup.exe`. It installs for your account only, with no administrator rights, and adds **Magam** to the Start menu.
+2. If Windows SmartScreen says it protected your PC, click **More info → Run anyway**. The installer is not code-signed, so Windows warns once.
 
-64비트 Windows 10, 11 에서 동작합니다. 창은 Windows 에 들어 있는 Microsoft Edge WebView2 가 그립니다.
+Requires 64-bit Windows 10 or 11. The window is drawn by Microsoft Edge WebView2, which comes with Windows.
 
-### 업데이트
+### Updates
 
-새 버전이 나오면 앱이 뒤에서 받아 체크섬을 확인하고, 화면 위쪽에 **재시작해서 업데이트** 를 띄웁니다. 누르지 않고 계속 쓰면 앱을 끌 때 설치됩니다. 위쪽의 **업데이트 확인** 을 누르면 바로 확인합니다.
+After the first install there is nothing to download by hand. Magam asks GitHub for the latest release when it starts and every 12 hours; click **업데이트 확인** ("check for updates") next to the version at the top to ask now. A downloaded update shows **재시작해서 업데이트** ("restart to update").
 
-## 쓰는 법
+### Verify the download
 
-| 하고 싶은 것 | 방법 |
-| --- | --- |
-| 달 넘기기 | 캘린더 위의 `‹` `오늘` `›`, 또는 키보드 `←` `→` `T` |
-| 그날 일정 보기 | 날짜 칸을 누르면 오른쪽 **일정** 탭에 나옵니다 |
-| 내 일정 추가 | 날짜 칸을 누르고 **일정** 탭의 `+ 이 날에 일정 추가` 를 누릅니다(키보드 `N`). 대상(예: T-RO 특집호)과 시각은 선택입니다 |
-| 찾기로 바로 가기 | 키보드 `/`. `Esc` 는 상세 화면이나 입력 폼을 닫습니다 |
-| 학회 찾아 추가 | **찾기** 탭 → 학회 → 분야를 고르거나 검색 → `+ 캘린더에 추가`. 그 학회의 마감일이 모두 캘린더에 올라갑니다 |
-| 저널 찾아 추가 | **찾기** 탭 → 저널 → 분야를 고르거나 이름·ISSN 검색 → `+ 내 목록에 추가` |
-| 학회 전체 일정 보기 | 찾기나 내 목록에서 학회 이름을 누릅니다. 회차별로 모든 날짜(미발표는 TBD), 개최지, 날짜 출처가 나옵니다. 날짜를 누르면 캘린더가 그 달로 이동합니다 |
-| 저널 정보 보기 | 저널 이름을 누릅니다. IF, 분위, ISSN 과 그 저널에 연결한 내 일정이 나옵니다 |
-| 학회·저널 사이트 열기 | 이름 옆의 `↗` 를 누릅니다. 기본 브라우저에서 열립니다. 저널 사이트 주소는 ISSN 으로 OpenAlex 에서 찾아 기억합니다. 못 찾으면 저널 이름 검색 결과를 엽니다 |
-| 빼기 | `✓ 추가됨` 을 다시 누르거나 **내 목록** 탭에서 뺍니다 |
-| 낸 학회 표시 | 학회나 그 마감 옆의 `+ 2027 제출함` 을 누릅니다. 그 회차의 리버탈, 결과 발표, camera-ready, 등록 일정이 캘린더에 나타납니다 |
+Each file in a release has a matching `.sha256`.
 
-모든 시각은 KST 로 환산해 보여줍니다.
-
-등급 배지는 보라색 한 가지 색의 진하기로 순서를 나타냅니다. 진할수록 높은 등급입니다(CCF A, CORE A*, JCR Q1 이 가장 진함). 등급이 없으면 점선 테두리입니다. 저널 점수 앞의 `JIF` 는 Journal Impact Factor 입니다.
-
-앱을 열면 범례에서 `Paper submission` 만 켜져 있어, 관심 학회의 제출 마감(초록, 논문)만 보입니다. 다른 종류는 범례를 눌러 켭니다. 제출함으로 표시한 회차는 범례와 상관없이 그 뒤 일정이 모두 보입니다. 직접 추가한 내 일정도 항상 보입니다. 초록 마감이 따로 있는 학회는 초록 마감이 지나면 논문 마감을 숨깁니다. 초록을 냈다면 제출함으로 표시하면 다시 보입니다.
-
-날짜는 종류별로 색이 다릅니다. 캘린더 위의 범례를 누르면 그 종류를 켜거나 끕니다.
-
-| 종류 | 색 | 뜻 |
-| --- | --- | --- |
-| Paper submission | 빨강 | 초록·논문 제출 마감 |
-| Registration | 파랑 | 저자 등록, 사전 등록 마감 |
-| Camera-ready | 주황 | 최종본 제출 마감 |
-| Rebuttal, Notification | 회색 | 리버탈 마감, 결과 발표 |
-| Other tracks | 청록 | 본 논문 트랙이 아닌 마감. 저널 논문 이관(journal paper transfer), late-breaking, 세션 제안 등 |
-| Other | 녹색 | 그 밖의 내 일정 |
-
-내 일정을 추가할 때도 종류를 고릅니다.
-
-저널은 상시 접수라 마감일이 없습니다. 특집호 마감은 날짜 칸을 눌러 내 일정으로 추가합니다.
-
-
-### macOS 위젯
-
-바탕화면을 오른쪽 클릭 → **위젯 편집…** → `Magam` 으로 검색합니다. 두 가지가 있습니다.
-
-| 위젯 | 크기 | 보여 주는 것 |
-| --- | --- | --- |
-| 다가오는 마감 | 소, 중, 대 | 다음 마감과 D-day |
-| 마감 캘린더 | 중, 대 | 이번 달 달력에 마감 표시. 중간 크기는 달력 옆에 다음 마감 3개 |
-
-앱 캘린더가 처음 열었을 때 보여 주는 날짜(제출 마감, 제출함으로 표시한 회차의 일정, 내 일정)를 그대로 보여 줍니다. 앱을 열 때와 목록을 바꿀 때마다 새로 받고, D-day 와 달은 앱을 열지 않아도 자정마다 넘어갑니다. macOS 14 이상에서 동작합니다.
-
-## 데이터
-
-관심 목록과 내 일정은 `watchlist.yaml` 한 파일에 저장됩니다. 앱을 지우거나 업데이트해도 남습니다.
-
-| OS | 위치 |
-| --- | --- |
-| macOS | `~/Library/Application Support/Magam/watchlist.yaml` |
-| Windows | `%APPDATA%\Magam\watchlist.yaml` |
-
-앱이 바뀔 때마다 이 파일을 다시 쓰므로 직접 적은 주석은 남지 않습니다. 손으로 고쳐도 되고, 이름을 잘못 적으면 앱 위쪽에 경고로 표시됩니다. 같은 폴더의 `logs/magam.log` 는 문제가 생겼을 때 볼 로그입니다.
-
-| 데이터 | 출처 | 한계 |
-| --- | --- | --- |
-| 학회 마감일, 분야, CCF·CORE 등급 | [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) (MIT). 앱을 열 때마다 새로 받습니다 | CS 학회 약 390개. 등록 마감과 camera-ready 날짜는 없습니다 |
-| 로보틱스·제어 학회 27개 | [`extra_conferences.yml`](src/magam/extra_conferences.yml). 공식 페이지에서 직접 확인해 적은 파일이고, 학회마다 `source` 주소와 확인한 날(`checked`)이 있습니다 | 앱 업데이트로만 바뀝니다. 마감 연장이나 새 회차는 이 파일을 고쳐 새 버전을 내야 반영됩니다. 사이트가 시간대를 밝히지 않은 날짜는 AoE 로, 국내 학회(KRoC, ICROS)는 KST 로 넣었습니다 |
-| 저널 IF, JCR 분위 | PyPI [`impact-factor`](https://pypi.org/project/impact-factor/) 1.1.4 (MIT) 에 들어 있는 SQLite | 출처를 밝히지 않은 비공식 JCR 재배포본입니다. 비교용으로만 쓰고, 논문·지원서에 적을 숫자는 JCR 원본에서 확인합니다 |
-| 저널 분야 | 저널 제목의 단어 (예: 로보틱스 = robot, mechatron, humanoid, autonomous 로 시작하는 단어) | 제목에 분야가 드러나지 않는 종합지(Nature 등)는 분야 묶음에 나오지 않습니다. 이름으로 검색합니다 |
-| 저널 사이트 주소 | [OpenAlex](https://openalex.org). ISSN 만 보냅니다 | 못 찾으면 저널 이름 검색 결과를 엽니다 |
-
-인터넷이 없으면 마지막으로 받은 학회 데이터로 열고, 화면 위에 그 사실을 표시합니다. 처음 열 때 인터넷이 없으면 직접 확인한 학회 27개만 보입니다.
-
-## 개발
-
-[uv](https://docs.astral.sh/uv/) 가 필요합니다.
-
-```bash
-uv run magam                # 앱 창으로 실행
-uv run magam --no-window    # 창 없이 주소만 출력, 브라우저로 엽니다
-uv run --group dev pytest
-packaging/macos/build_app.sh   # dist/Magam.app, dist/Magam.dmg (Xcode 필요)
-packaging/macos/widget/render.sh OUT   # 위젯을 실제 widget.json 으로 그려 OUT 에 PNG 로 저장
+```sh
+shasum -a 256 Magam.dmg                       # macOS
+certutil -hashfile Magam-Setup.exe SHA256      # Windows
 ```
 
-`MAGAM_HOME` 을 주면 그 폴더를 데이터 폴더로 씁니다. 앱 서버는 `127.0.0.1` 에만 열리고, 모든 API 호출에 실행할 때마다 새로 만드는 토큰이 필요합니다. 브라우저에 열린 다른 페이지가 관심 목록을 읽거나 바꿀 수 없습니다.
+## Using Magam
 
-`v1.2.3` 같은 태그를 올리면 GitHub Actions 가 macOS, Windows 설치 파일을 만들어 릴리스로 올립니다. 버전은 `src/magam/__init__.py` 의 `__version__` 입니다.
+The right-hand panel has three tabs: **일정** (schedule) for the selected day and what is coming up, **찾기** (find) for conferences and journals, and **내 목록** (my list) for what you follow.
+
+| To | Do this |
+| --- | --- |
+| Change month | `‹` **오늘** `›` above the calendar, or the keys `←` `→` `T` (today) |
+| See a day | Click it. Its dates appear under **일정** |
+| Add your own date | Click a day, then **+ 이 날에 일정 추가** ("add an event on this day"), or press `N`. A venue (such as T-RO) and a time are optional |
+| Follow a conference | **찾기** → 학회 (conferences) → pick a field or search → **+ 캘린더에 추가** ("add to calendar") |
+| Follow a journal | **찾기** → 저널 (journals) → pick a field, or search by name or ISSN → **+ 내 목록에 추가** ("add to my list") |
+| See a conference's editions | Click its name. Each edition lists every date, its location, and the source of the dates; click a date to jump there |
+| See a journal | Click its name for the impact factor, quartile, ISSN, and the events you linked to it |
+| Open a website | Click `↗` next to a name. Journal sites are looked up on OpenAlex by ISSN; if none is found, a search opens |
+| Mark a paper submitted | Click **+ 2027 제출함** ("submitted to 2027") next to a conference or its deadline |
+| Unfollow | Click **✓ 추가됨** ("added") again, or remove it under **내 목록** |
+| Jump to search | `/`. `Esc` closes a detail view or a form |
+
+### Colors
+
+Click a kind in the legend above the calendar to show or hide it. When Magam opens, only paper submissions are shown; your own events and every date of an edition you marked submitted are always shown.
+
+| Kind | Color | What it is |
+| --- | --- | --- |
+| Paper submission | red | Abstract and paper deadlines |
+| Registration | blue | Author and early registration |
+| Camera-ready | amber | Final version |
+| Rebuttal, Notification | grey | Rebuttal deadline and decision |
+| Other tracks | teal | Deadlines outside the main paper track: journal-paper transfer, late-breaking results, session proposals |
+| Other | green | Anything else of your own |
+
+Rank badges use one purple, darker for higher ranks (CCF A, CORE A\*, and JCR Q1 are darkest); an unranked venue has a dotted outline. `JIF` is the Journal Impact Factor.
+
+When a conference has a separate abstract deadline, its paper deadline is hidden once the abstract deadline passes. If you sent an abstract, mark the edition submitted to bring it back.
+
+Journals take papers year-round, so they have no deadlines of their own. Add a special issue's deadline as your own event.
+
+### Widgets
+
+On macOS, right-click the desktop, choose **Edit Widgets…**, and search for `Magam`.
+
+| Widget | Sizes | Shows |
+| --- | --- | --- |
+| 다가오는 마감 (upcoming deadlines) | small, medium, large | The next deadlines with their D-day |
+| 마감 캘린더 (deadline calendar) | medium, large | This month with each deadline marked; the medium size lists the next three beside it |
+
+The widgets show the dates the calendar shows when it opens: paper submissions, every date of an edition you marked submitted, and your own events. Magam updates them when it opens and whenever you change your list.
+
+## Where your data lives
+
+Everything you follow and add is in one file, `watchlist.yaml`. Updating or uninstalling Magam keeps it.
+
+| What | Where |
+| --- | --- |
+| Your list and events | macOS: `~/Library/Application Support/Magam/watchlist.yaml`<br>Windows: `%APPDATA%\Magam\watchlist.yaml` |
+| What the widgets show | `widget.json` in the same folder |
+| Downloaded conference data | `cache/` in the same folder |
+| Logs | `logs/magam.log` in the same folder |
+
+You can edit `watchlist.yaml` by hand; a name Magam does not recognize shows as a warning at the top of the window. Magam rewrites the file when you change your list in the app, so comments you add are not kept.
+
+## Where the data comes from
+
+| Data | Source | Limits |
+| --- | --- | --- |
+| Conference deadlines, fields, CCF and CORE ranks | [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) (MIT), downloaded each time Magam opens | About 385 computer science conferences. No registration or camera-ready dates |
+| 27 robotics and control conferences | [`extra_conferences.yml`](src/magam/extra_conferences.yml), checked by hand against each official page; every entry records its `source` and the day it was `checked` | Changes only with a Magam release. Dates whose page names no time zone are entered as AoE; the Korean conferences (KRoC, ICROS) in KST |
+| Journal impact factors and JCR quartiles | The SQLite file in the PyPI package [`impact-factor`](https://pypi.org/project/impact-factor/) 1.1.4 (MIT) | An unofficial redistribution of JCR with no stated source. Use it to compare; check numbers for a paper or an application against JCR itself |
+| Journal fields | Words in the journal's title (robotics = words starting with robot, mechatron, humanoid, autonomous) | Broad journals such as Nature fall under no field; search for them by name |
+| Journal websites | [OpenAlex](https://openalex.org), sent only the ISSN | When none is found, a search opens instead |
+
+Without internet, Magam opens with the conference data it downloaded last and says so at the top. On a first start without internet, only the 27 hand-checked conferences appear.
+
+## Security
+
+- The window talks to a local web server on `127.0.0.1` with a random port. Other machines on your network cannot reach it.
+- Every API call needs a token made fresh each time the app starts, so other pages open in your browser cannot read or change your list.
+- To notice new versions, Magam asks GitHub for the latest release. The request carries nothing but the app's version. Updates come only from this repository's releases and must match the published SHA-256 checksum before they install.
+
+## Build from source
+
+You need [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run magam                    # open the app window
+uv run magam --no-window        # serve on a free port and print the URL
+uv run --group dev pytest       # tests
+packaging/macos/widget/render.sh OUT [widget.json]   # draw the widgets to PNGs in OUT
+```
+
+`MAGAM_HOME` sets the data folder, for trying things without touching your own list.
+
+To build the installers:
+
+| Platform | Command | Output |
+| --- | --- | --- |
+| macOS (needs Xcode) | `packaging/macos/build_app.sh` | `dist/Magam.dmg` |
+| Windows | `uv run --group build pyinstaller --noconfirm packaging/magam.spec`<br>then `iscc /DAppVersion=1.0.0 packaging\windows\magam.iss` with [Inno Setup](https://jrsoftware.org/isinfo.php) | `dist\Magam-Setup.exe` |
+
+### Releasing
+
+GitHub Actions tests every push and builds both installers. To publish a release, set `__version__` in `src/magam/__init__.py`, then push a matching tag:
+
+```sh
+git tag v1.2.0 && git push origin v1.2.0
+```
+
+The workflow builds and smoke-tests the DMG and the Windows installer, installs the latter silently and starts it, then attaches both, with their checksums, to a new release.
+
+### Project layout
+
+```
+src/magam/
+  cli.py                 entry point: data folder, window, logging, --check
+  model.py               core types and time-zone rules
+  app.py                 the calendar's state and actions, and widget.json
+  server.py              the local web server
+  conferences.py         ccf-deadlines download and parsing
+  extra_conferences.yml  the hand-checked conferences
+  impact.py              journal impact factors
+  homepage.py            journal websites from OpenAlex
+  watchlist.py           watchlist.yaml
+  update.py              self-update
+  app.html               the page
+packaging/
+  magam.spec             PyInstaller
+  macos/                 build_app.sh (widget, sign, DMG), dmg_settings.py, icons
+  macos/widget/          the widgets (SwiftUI) and render.sh
+  windows/               magam.iss (Inno Setup installer), icon
+  make_icon.py           draws every icon
+tests/
+.github/workflows/build.yml
+```
+
+## License
+
+[MIT](LICENSE)
