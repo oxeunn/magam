@@ -34,6 +34,12 @@ kbd { font: 500 11px var(--mono); border: 1px solid var(--rule); border-bottom-w
 .upd { margin-right: auto; font-size: 13px; color: var(--faint); white-space: nowrap; }
 .upd button { border-bottom: 1px solid var(--rule); } .upd button:hover { color: var(--hot); border-color: var(--hot); }
 .upd .go { color: var(--hot); font-weight: 600; border-color: var(--hot); }
+.settings { position: relative; align-self: center; }
+.settings > button { color: var(--muted); line-height: 0; padding: 4px; } .settings > button:hover { color: var(--hot); }
+.settings-panel { display: none; position: absolute; right: 0; top: 34px; z-index: 5; width: 230px; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: 14px; }
+.settings.shown .settings-panel { display: block; }
+.settings-panel .ver { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .warn { margin: 10px 24px 0; padding: 9px 14px; border: 1px solid var(--hot); border-left-width: 5px; font-size: 14px; background: var(--card); }
 
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 440px; }
@@ -130,6 +136,13 @@ button.drow:hover { background: rgba(24,21,15,.05); }
   <h1>Magam</h1>
   <div class="upd" id="upd"></div>
   <div class="dateline" id="dateline"></div>
+  <div class="settings" id="settings"><button id="settings-btn" title="설정" aria-label="설정"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <div class="settings-panel">
+      <div class="ver">Magam <span id="settings-ver"></span></div>
+      <a href="https://github.com/oxeunn/magam" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </div></div>
 </header>
 <div id="warn"></div>
 <main>
@@ -342,7 +355,7 @@ const goToday = () => { const d = new Date(today * DAY); view = { y: d.getUTCFul
 document.getElementById("today").onclick = goToday;
 document.addEventListener("keydown", ev => {
   const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
-  if (ev.key === "Escape") { if (typing) document.activeElement.blur(); if (detail || adding) { detail = null; adding = false; pane(); } return; }
+  if (ev.key === "Escape") { document.getElementById("settings").classList.remove("shown"); if (typing) document.activeElement.blur(); if (detail || adding) { detail = null; adding = false; pane(); } return; }
   if (typing || ev.ctrlKey || ev.metaKey || ev.altKey || !S) return;
   const act = { ArrowLeft: () => shift(-1), ArrowRight: () => shift(1), t: goToday, T: goToday, n: openAdd, N: openAdd,
     "/": () => { tab = "find"; detail = null; adding = false; if (!find.res) runFind(); pane(); document.getElementById("q").focus(); } }[ev.key];
@@ -351,6 +364,9 @@ document.addEventListener("keydown", ev => {
 setInterval(() => { const t = dayNo(Date.now()); if (t !== today) { today = t; draw(); } }, 30000);
 // The app window has no tabs, so every outside link opens in the default browser.
 document.addEventListener("click", ev => {
+  const settings = document.getElementById("settings");
+  if (ev.target.closest("#settings-btn")) { settings.classList.toggle("shown"); return; }
+  if (!ev.target.closest(".settings-panel") || ev.target.closest("a")) settings.classList.remove("shown");
   const a = ev.target.closest('a[target="_blank"]');
   if (a) { ev.preventDefault(); api("POST", "/api/open", { url: a.href }).catch(err => toast(err.message, true)); }
   else if (ev.target.id === "upd-check") { askedAt = Date.now(); document.getElementById("upd").textContent = "확인 중…"; api("POST", "/api/update/check").catch(() => {}); }
@@ -360,6 +376,7 @@ document.addEventListener("click", ev => {
 let askedAt = 0;
 async function pollUpdate() {
   let u; try { u = await api("GET", "/api/update"); } catch { return; }
+  document.getElementById("settings-ver").textContent = `v${u.version}`;
   const n = u.update, v = n && esc(n.version), get = n && `<a href="${esc(n.url)}" target="_blank" rel="noopener">받기 ↗</a>`;
   document.getElementById("upd").innerHTML = !n
     ? `v${esc(u.version)} · ${u.checking ? "확인 중…" : Date.now() - askedAt < 10000 ? "최신 버전입니다" : `<button id="upd-check">업데이트 확인</button>`}`
