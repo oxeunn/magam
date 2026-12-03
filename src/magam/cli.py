@@ -44,13 +44,19 @@ def build_app(home: Path) -> App:
     except OSError as exc:  # first run without internet: open with the hand-checked conferences only
         logger.warning("conference download failed: %s", exc)
         stale = f"학회 데이터를 받지 못했습니다. 인터넷에 연결한 뒤 다시 여세요 ({exc})"
-    return App(
+    app = App(
         watchlist_path=home / "watchlist.yaml",
         catalog=conferences.load_all(cache / "conference", EXTRA_CONFERENCES),
         journals=impact.load_all(impact.default_db()),
         startup_warnings=(stale,) if stale else (),
         find_homepage=lambda issn: homepage.lookup(issn, cache / "journal_homepages.json"),
+        widget_path=home / "widget.json",
     )
+    try:
+        app.write_widget()
+    except Exception:  # a broken watchlist is shown in the window; the widget keeps its last list
+        logger.exception("could not write widget.json")
+    return app
 
 
 def start_server() -> tuple[object, App, str]:

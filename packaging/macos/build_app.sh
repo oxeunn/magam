@@ -3,7 +3,7 @@
 #
 #     packaging/macos/build_app.sh
 #
-# Needs uv.
+# Needs uv and Xcode (for the widgets).
 set -euo pipefail
 here="${0:A:h}"
 root="${here:h:h}"
@@ -13,9 +13,9 @@ app=dist/Magam.app
 
 uv run --group build pyinstaller --noconfirm --clean --distpath dist --workpath build packaging/magam.spec
 
-# Ad-hoc signature (no Apple Developer ID): valid, so macOS offers "Open Anyway" instead of "damaged".
-codesign --force --deep --sign - "$app"
-codesign --verify --deep --strict "$app"
+# Adds the widgets and signs everything ad hoc (no Apple Developer ID): a valid signature, so
+# macOS offers "Open Anyway" instead of "damaged".
+"$here/widget/build_widget.sh" "$app" "$version"
 "$app/Contents/MacOS/Magam" --check
 
 rm -f dist/Magam.dmg
