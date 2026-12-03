@@ -52,16 +52,16 @@ struct Entry: TimelineEntry {
 }
 
 /// The real home folder: inside the sandbox NSHomeDirectory() is the widget's container.
-private func dataFile() -> URL {
+func dataFile() -> URL {
     let home = getpwuid(getuid()).flatMap { $0.pointee.pw_dir.map { String(cString: $0) } } ?? NSHomeDirectory()
     return URL(fileURLWithPath: home).appendingPathComponent("Library/Application Support/Magam/widget.json")
 }
 
-func load(at dates: [Date]) -> [Entry] {
+func load(at dates: [Date], from file: URL = dataFile()) -> [Entry] {
     do {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        let deadlines = try decoder.decode(Snapshot.self, from: Data(contentsOf: dataFile())).deadlines.sorted { $0.when < $1.when }
+        let deadlines = try decoder.decode(Snapshot.self, from: Data(contentsOf: file)).deadlines.sorted { $0.when < $1.when }
         log.notice("read \(deadlines.count) deadlines")
         return dates.map { Entry(date: $0, deadlines: deadlines, problem: nil) }
     } catch {
@@ -107,7 +107,9 @@ struct Row: View {
                 .frame(minWidth: 44, alignment: .leading)
             VStack(alignment: .leading, spacing: 0) {
                 Text(deadline.venue.isEmpty ? deadline.label : deadline.venue).font(.subheadline.weight(.semibold)).lineLimit(1)
-                Text(deadline.label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                if !deadline.venue.isEmpty {  // an event of your own may have no venue: its name is already above
+                    Text(deadline.label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                }
             }
         }
     }
